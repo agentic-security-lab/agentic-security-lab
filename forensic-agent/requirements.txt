@@ -1,0 +1,6 @@
+gradio
+agent-framework
+agent-framework-foundry
+azure-identity
+mcp>=2.3,<3
+requests

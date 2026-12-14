@@ -1,0 +1,9 @@
+fastmcp[azure]>=3.2.2,<4
+azure-monitor-opentelemetry
+requests
+azure-identity
+azure-monitor-query
+azure-search-documents
+azure-storage-blob
+azure-mgmt-resource
+pyodbc

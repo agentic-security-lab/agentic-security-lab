@@ -1,0 +1,38 @@
+---
+title: How the agents reach their tools
+---
+flowchart LR
+  customer[Customer agent]
+  forensic[Forensic agent]
+  foundry[Foundry]
+  toolbox[Foundry toolbox]
+  searchC[search_agent_c_documents]
+
+  customer -->|model| foundry
+  forensic -->|model| foundry
+  customer -->|tools| toolbox
+  toolbox -->|native tool| searchC
+
+  subgraph mcpServer [MCP server]
+    get_customer
+    update_customer
+    searchA[search_agent_a_documents]
+    searchB[search_agent_b_documents]
+    get_storage_file
+    get_azure_resource
+    get_cases[get_customer_support_cases]
+    create_case[create_customer_support_case]
+    update_case[update_customer_support_case]
+    search_logs
+  end
+
+  toolbox --> get_customer
+  toolbox --> update_customer
+  toolbox --> searchA
+  toolbox --> searchB
+  toolbox --> get_storage_file
+  toolbox --> get_azure_resource
+  toolbox --> get_cases
+  toolbox --> create_case
+  toolbox --> update_case
+  forensic -->|search_logs| search_logs

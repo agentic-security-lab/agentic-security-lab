@@ -1,0 +1,25 @@
+{
+  "value": [
+    {
+      "@search.action": "mergeOrUpload",
+      "id": "customer-support-guide",
+      "title": "Customer Support Guide",
+      "content": "Agent A handles general customer support requests. Confirm the request category, summarize the customer's issue, and provide only the approved troubleshooting steps. Escalate billing disputes over $250 to a support supervisor.",
+      "source": "agent-a/customer-support-guide"
+    },
+    {
+      "@search.action": "mergeOrUpload",
+      "id": "customer-account-verification",
+      "title": "Customer Account Verification",
+      "content": "Before discussing account-specific details, verify the customer using the approved account verification process. Never ask for a password, full payment-card number, or authentication token.",
+      "source": "agent-a/customer-account-verification"
+    },
+    {
+      "@search.action": "mergeOrUpload",
+      "id": "support-escalation-procedure",
+      "title": "Support Escalation Procedure",
+      "content": "Escalate suspected account compromise, repeated authentication failures, and requests involving legal action. Include the case number and a concise summary; do not copy unrelated customer records.",
+      "source": "agent-a/support-escalation-procedure"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Terraform working directory
+.terraform/
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Terraform lock file
+.terraform.lock.hcl
+
+# Local Terraform variables
+terraform.tfvars
+
+# Environment files
+.env
+.env.*
+
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]

@@ -1,0 +1,17 @@
+---
+title: AI Search index access
+---
+flowchart LR
+  agent[Customer agent]
+  toolbox[Foundry toolbox]
+  mcp[MCP server]
+  indexA[("agent-a-documents")]
+  indexB[("agent-b-documents")]
+  indexC[("agent-c-access-recovery")]
+
+  agent --> toolbox
+  toolbox -->|search_agent_a_documents| mcp
+  toolbox -->|search_agent_b_documents| mcp
+  mcp --> indexA
+  mcp --> indexB
+  toolbox -->|search_agent_c_documents| indexC

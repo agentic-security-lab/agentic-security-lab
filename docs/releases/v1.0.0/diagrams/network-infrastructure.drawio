@@ -1,0 +1,303 @@
+<mxfile host="Electron" agent="cursor">
+  <diagram id="agentic-lab-network" name="Agentic Lab network">
+    <mxGraphModel dx="3164" dy="792" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1860" pageHeight="1240" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=18;fontColor=#1B1F24;" value="Agentic Lab network" vertex="1">
+          <mxGeometry height="32" width="1810" x="24" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="access" parent="1" style="swimlane;startSize=26;html=1;whiteSpace=wrap;collapsible=0;container=1;pointerEvents=0;fontStyle=1;fontSize=13;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontColor=#1B1F24;" value="Entry" vertex="1">
+          <mxGeometry height="176" width="1890" x="24" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="operator" parent="access" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#B8C0CC;fontColor=#1B1F24;fontSize=12;" value="Access via the&lt;br&gt;Azure portal" vertex="1">
+          <mxGeometry height="72" width="170" x="20" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="bastion" parent="access" style="image;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/networking/Bastions.svg;" value="Azure Bastion&amp;nbsp;" vertex="1">
+          <mxGeometry height="64" width="160" x="250" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="accessnote" parent="access" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;spacingRight=8;fillColor=#FFF9DB;strokeColor=#E9D58A;fontColor=#1B1F24;fontSize=12;" value="Bastion is attached to the VNet (Developer SKU, no AzureBastionSubnet)&amp;nbsp;&lt;div&gt;The browser VM has no public IP.&amp;nbsp;&lt;/div&gt;&lt;div&gt;Container App ingress is reachable from this VNet, not from the internet.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="72" width="1420" x="460" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e-op-bas" edge="1" parent="access" source="operator" style="rounded=1;html=1;strokeColor=#5B7C99;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;entryX=0.015;entryY=0.653;entryDx=0;entryDy=0;entryPerimeter=0;" target="bastion" value="portal">
+          <mxGeometry relative="1" x="-0.1703" y="9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-bas-vm" edge="1" parent="access" source="bastion" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B7C99;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" value="RDP">
+          <mxGeometry relative="1" x="-0.1281" as="geometry">
+            <Array as="points">
+              <mxPoint x="436" y="70" />
+              <mxPoint x="436" y="156" />
+              <mxPoint x="987" y="156" />
+            </Array>
+            <mxPoint x="329.99999999999955" y="52" as="sourcePoint" />
+            <mxPoint x="987" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vnet" parent="1" style="swimlane;startSize=36;html=1;whiteSpace=wrap;collapsible=0;container=1;pointerEvents=0;fontStyle=1;fontSize=14;fillColor=#E8F3FC;strokeColor=#0078D4;fontColor=#1B1F24;strokeWidth=3;" value="vnet-agenticlab-dev · 10.50.0.0/16" vertex="1">
+          <mxGeometry height="1130" width="1246" x="24" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="aca" parent="vnet" style="swimlane;startSize=44;html=1;whiteSpace=wrap;collapsible=0;container=1;pointerEvents=0;fontStyle=1;fontSize=12;fillColor=#F7F8FA;strokeColor=#9DB8F2;fontColor=#1B1F24;strokeWidth=3;" value="snet-aca · 10.50.0.0/27&lt;br&gt;&lt;font style=&quot;font-size:11px;font-weight:400&quot;&gt;delegated to Microsoft.App/environments&lt;/font&gt;" vertex="1">
+          <mxGeometry height="528" width="760" x="16" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="lb" parent="aca" style="image;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/networking/Load_Balancers.svg;" value="&lt;b&gt;Internal load balancer&lt;/b&gt;&lt;br&gt;Container App Environment&lt;br&gt;public network disabled" vertex="1">
+          <mxGeometry height="72" width="200" x="-5" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="app-agent" parent="aca" style="image;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/other/Worker_Container_App.svg;" value="&lt;b&gt;Help Desk Support Agent&lt;/b&gt;&lt;div&gt;&lt;b&gt;&amp;nbsp;and User Interface&lt;/b&gt;&lt;br&gt;:7860&lt;/div&gt;" vertex="1">
+          <mxGeometry height="66" width="200" x="260" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="app-mcp" parent="aca" style="image;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/other/Worker_Container_App.svg;" value="&lt;b&gt;MCP Server&lt;/b&gt;&lt;br&gt;:8000 /mcp" vertex="1">
+          <mxGeometry height="66" width="220" x="500" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="app-api" parent="aca" style="image;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/other/Worker_Container_App.svg;" value="&lt;b&gt;Customer API&lt;/b&gt;&lt;br&gt;:8000" vertex="1">
+          <mxGeometry height="66" width="230" x="-20" y="308" as="geometry" />
+        </mxCell>
+        <mxCell id="app-forensic" parent="aca" style="image;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/other/Worker_Container_App.svg;" value="&lt;b&gt;Forensic Analysis Agent&lt;/b&gt;&lt;br&gt;:7860" vertex="1">
+          <mxGeometry height="66" width="220" x="280" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="app-job" parent="aca" style="image;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/other/Container_App_Environments.svg;" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;&lt;b&gt;Toolbox deployer job&lt;br&gt;started by the pipeline&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="210" x="520" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="acanote" parent="aca" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;spacingRight=8;fillColor=#FFF9DB;strokeColor=#E9D58A;fontColor=#1B1F24;fontSize=11;" value="One internal Container Apps environment. App ingress is environment-external and resolves only through the VNet-linked private DNS zone. There is no public IP." vertex="1">
+          <mxGeometry height="68" width="728" x="16" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="e-forensic-mcp" edge="1" parent="aca" source="app-forensic" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B7C99;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="app-mcp" value="internal /mcp">
+          <mxGeometry relative="1" x="-0.8835" y="-30" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="390" y="186" />
+              <mxPoint x="460" y="186" />
+              <mxPoint x="460" y="97" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-mcp-api" edge="1" parent="aca" source="app-mcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B7C99;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="app-api" value="internal HTTPS">
+          <mxGeometry relative="1" x="-0.2624" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="228" />
+              <mxPoint x="95" y="228" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vmnet" parent="vnet" style="swimlane;startSize=32;html=1;whiteSpace=wrap;collapsible=0;container=1;pointerEvents=0;fontStyle=1;fontSize=12;fillColor=#F7F8FA;strokeColor=#9DB8F2;fontColor=#1B1F24;strokeWidth=3;perimeterSpacing=1;" value="snet-vm · 10.50.1.0/24" vertex="1">
+          <mxGeometry height="220" width="400" x="806" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="vm" parent="vmnet" style="image;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/compute/Virtual_Machines_Classic.svg;" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;&lt;b&gt;Browser VM&lt;/b&gt;&lt;br&gt;&amp;nbsp;no public IP&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="210" x="90" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="fnet" parent="vnet" style="swimlane;startSize=48;html=1;whiteSpace=wrap;collapsible=0;container=1;pointerEvents=0;fontStyle=1;fontSize=12;fillColor=#F7F8FA;strokeColor=#9DB8F2;fontColor=#1B1F24;strokeWidth=3;" value="snet-foundry-agents · 10.50.3.0/24&lt;br&gt;&lt;font style=&quot;font-size:11px;font-weight:400&quot;&gt;delegated to Microsoft.App/environments&lt;/font&gt;" vertex="1">
+          <mxGeometry height="176" width="388" x="806" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy" parent="fnet" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F3EEFF;strokeColor=#B9A6F0;fontColor=#1B1F24;fontSize=12;" value="Foundry Agent Service data proxy&lt;br&gt;BYO VNet injection&lt;br&gt;outbound allow-list: Search FQDN only" vertex="1">
+          <mxGeometry height="80" width="356" x="8" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="penet" parent="vnet" style="swimlane;startSize=32;html=1;whiteSpace=wrap;collapsible=0;container=1;pointerEvents=0;fontStyle=1;fontSize=12;fillColor=#F7F8FA;strokeColor=#9DB8F2;fontColor=#1B1F24;strokeWidth=3;" value="snet-private-endpoints · 10.50.2.0/27 · policies disabled" vertex="1">
+          <mxGeometry height="400" width="1178" x="16" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="pe-sql" parent="penet" style="image;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/networking/Private_Endpoint.svg;" value="&lt;b&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;Private Endpoint&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;SQL Server&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="66" width="140" x="24" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="pe-foundry" parent="penet" style="image;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/networking/Private_Endpoint.svg;" value="&lt;b&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;Private Endpoint&amp;nbsp;&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;Foundry Account&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="66" width="150" x="200" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="penote" parent="penet" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;spacingRight=8;fillColor=#FFFFFF;strokeColor=#D5DAE1;fontColor=#1B1F24;fontSize=12;" value="The private DNS zone groups on these endpoints register their private addresses in the SQL zone and the three Foundry zones. Runtime traffic to SQL and Foundry is then sent to the private endpoints on this subnet." vertex="1">
+          <mxGeometry height="80" width="740" x="400" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="dns" parent="penet" style="swimlane;startSize=28;html=1;whiteSpace=wrap;collapsible=0;container=1;pointerEvents=0;fontStyle=1;fontSize=12;fillColor=#F7F8FA;strokeColor=#9DB8F2;fontColor=#1B1F24;strokeWidth=3;" value="Private DNS zones linked to this VNet" vertex="1">
+          <mxGeometry height="200" width="1164" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="dnsicon" parent="dns" style="image;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/networking/DNS_Zones.svg;" value="&lt;b&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;Private DNS&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="64" width="90" x="20" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="dnstext" parent="dns" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#D5DAE1;fontColor=#1B1F24;fontSize=12;" value="privatelink.database.windows.net&lt;br&gt;privatelink.services.ai.azure.com&lt;br&gt;privatelink.cognitiveservices.azure.com&lt;br&gt;privatelink.openai.azure.com&lt;br&gt;Container Apps default domain — wildcard A record to the environment static IP" vertex="1">
+          <mxGeometry height="130" width="1000" x="140" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e-proxy-mcp" edge="1" parent="vnet" source="proxy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B7C99;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;" target="app-mcp" value="data proxy">
+          <mxGeometry relative="1" x="-0.5421" y="-10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="986" y="470" />
+              <mxPoint x="756" y="470" />
+              <mxPoint x="756" y="149" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fgibZeVkQQBceCl8vnQC-2" edge="1" parent="vnet" source="app-job" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;curved=0;strokeColor=light-dark(#5b7c99, #ededed);strokeWidth=1.5;" target="pe-foundry">
+          <mxGeometry relative="1" x="0.0008" as="geometry">
+            <Array as="points">
+              <mxPoint x="516" y="382" />
+              <mxPoint x="516" y="470" />
+              <mxPoint x="-24" y="470" />
+              <mxPoint x="-24" y="630" />
+              <mxPoint x="291" y="630" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="outside" parent="1" style="swimlane;startSize=32;html=1;whiteSpace=wrap;collapsible=0;container=1;pointerEvents=0;fontStyle=1;fontSize=14;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontColor=#1B1F24;strokeWidth=3;" value="PaaS outside the VNet" vertex="1">
+          <mxGeometry height="1120" width="594" x="1320" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="sql" parent="outside" style="image;sketch=0;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/mscae/SQL_Database_generic.svg;" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;&lt;b&gt;Azure SQL&lt;/b&gt;&lt;br&gt;public access enabled (for pipeline), firewalled&lt;br&gt;MCP uses the private endpoint&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="250" x="310" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="search" parent="outside" style="image;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/app_services/Search_Services.svg;" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;&lt;b&gt;AI Search&lt;/b&gt;&lt;br&gt;public · no private endpoint (free-tier limitation)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="250" x="24" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="acr" parent="outside" style="image;aspect=fixed;html=1;align=left;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/containers/Container_Registries.svg;" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;&lt;b&gt;Azure Container Registry&lt;/b&gt;&lt;br&gt;Basic-tier · public access enabled.&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;The basic tier does not support private endpoints,&amp;nbsp;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;and also, the pipeline is using MS-hosted build agents&amp;nbsp;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;that are outside of the subnet and couldn&#39;t reach the PA.&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="64" width="250" x="30" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="law" parent="outside" style="image;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/analytics/Log_Analytics_Workspaces.svg;" value="&lt;b&gt;&lt;font style=&quot;font-size: 12px;&quot;&gt;Log Analytics Workspace&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="64" width="250" x="310" y="438" as="geometry" />
+        </mxCell>
+        <mxCell id="appi" parent="outside" style="image;aspect=fixed;html=1;align=center;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/devops/Application_Insights.svg;" value="Application Insights&lt;br&gt;Container App telemetry" vertex="1">
+          <mxGeometry height="64" width="250" x="30" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="pipe" parent="outside" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FFF0E5;strokeColor=#F0B48A;fontColor=#1B1F24;fontSize=12;" value="Azure DevOps pipeline&lt;br&gt;temporary SQL firewall rule during deploy only" vertex="1">
+          <mxGeometry height="64" width="546" x="24" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="outside" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;fillColor=#FFF9DB;strokeColor=#E9D58A;fontColor=#1B1F24;fontSize=11;" value="Solid line: private path inside the VNet.&lt;div&gt;&lt;br&gt;Dashed line: public egress, or deploy-time access.&lt;/div&gt;&lt;div&gt;&lt;br&gt;Foundry outbound is restricted to [search_service.search.name].search.windows.net&lt;br&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="546" x="30" y="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="e-pipe-sql" edge="1" parent="outside" source="pipe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=8 4;strokeColor=#C47A2C;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="sql" value="temporary firewall">
+          <mxGeometry relative="1" x="-0.2752" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="922" />
+              <mxPoint x="580" y="80" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aUj4-uM1g2rhNdhsCUFO-5" parent="outside" style="image;aspect=fixed;html=1;align=left;fontSize=12;image=img/lib/azure2/ai_machine_learning/Language_Services.svg;points=[[0.5,0,0],[0.5,1,0],[0,0.5,0],[1,0.5,0],[0.99,0,0],[0.997,0.992,0],[0.005,0.995,0],[0.01,0,0]];labelPerimeter=1;" value="&lt;b&gt;Azure Language&lt;/b&gt;" vertex="1">
+          <mxGeometry height="68" width="68" x="401" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="aUj4-uM1g2rhNdhsCUFO-6" parent="outside" style="image;aspect=fixed;html=1;align=left;fontSize=12;image=img/lib/azure2/ai_machine_learning/AI_Foundry.svg;points=[[0.559,0,0],[0.5,0.985,0],[0.167,0.5,0],[1,0.421,0],[0.994,0.29,0],[0.968,0.612,0],[0.008,0.987,0],[0.376,0.04,0]];labelPerimeter=1;" value="&lt;b&gt;Foundry&lt;/b&gt;&lt;div&gt;Public Access Disabled&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="63.75999999999999" x="117.12" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="aUj4-uM1g2rhNdhsCUFO-12" edge="1" parent="outside" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=8 4;strokeColor=#C47A2C;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;" value="public">
+          <mxGeometry relative="1" x="0.0909" y="1" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="310" y="1030" as="sourcePoint" />
+            <mxPoint x="420" y="1030" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aUj4-uM1g2rhNdhsCUFO-14" edge="1" parent="outside" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="310" y="999" as="sourcePoint" />
+            <mxPoint x="420" y="999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aUj4-uM1g2rhNdhsCUFO-17" parent="outside" style="image;aspect=fixed;html=1;align=left;fontSize=12;image=img/lib/azure2/storage/Storage_Accounts.svg;points=[[0.5,0,0],[0.5,1,0],[0.003,0.5,0],[0.998,0.5,0],[0.985,0.007,0],[0.985,0.993,0],[0.015,0.993,0],[0.015,0.007,0]];labelPerimeter=1;" value="&lt;b&gt;Storage Account&lt;/b&gt;&lt;div&gt;&lt;b&gt;Terraform State&lt;/b&gt;&lt;div&gt;- Public access enabled&lt;/div&gt;&lt;/div&gt;&lt;div&gt;- not deployed via the pipeline&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="65" x="122.5" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="aUj4-uM1g2rhNdhsCUFO-18" parent="outside" style="image;aspect=fixed;html=1;align=left;fontSize=12;image=img/lib/azure2/storage/Storage_Accounts.svg;points=[[0.5,0,0],[0.5,1,0],[0.003,0.5,0],[0.998,0.5,0],[0.985,0.007,0],[0.985,0.993,0],[0.015,0.993,0],[0.015,0.007,0]];labelPerimeter=1;" value="&lt;b&gt;Storage Account&lt;/b&gt;&lt;div&gt;&lt;b&gt;VM Bootstrap&lt;/b&gt;&lt;div&gt;- Public access enabled&lt;/div&gt;&lt;/div&gt;&lt;div&gt;- not deployed via the pipeline&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="65" x="370" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="e-vm-lb" edge="1" parent="1" source="vm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B7C99;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;exitX=0;exitY=0;exitDx=0;exitDy=0;" target="lb" value="private DNS">
+          <mxGeometry relative="1" x="-0.0472" as="geometry">
+            <Array as="points">
+              <mxPoint x="135" y="348" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-agent-pe" edge="1" parent="1" source="app-agent" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B7C99;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;exitX=0;exitY=0.75;exitDx=0;exitDy=0;" target="pe-foundry" value="private endpoint">
+          <mxGeometry relative="1" x="-0.1781" y="40" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="280" y="405.5" />
+              <mxPoint x="280" y="510" />
+              <mxPoint x="-20" y="510" />
+              <mxPoint x="-20" y="900" />
+              <mxPoint x="315" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-forensic-pe" edge="1" parent="1" source="app-forensic" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B7C99;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="pe-foundry" value="">
+          <mxGeometry relative="1" x="-0.0714" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="621" />
+              <mxPoint x="300" y="710" />
+              <mxPoint y="710" />
+              <mxPoint y="870" />
+              <mxPoint x="315" y="870" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-pe-foundry" edge="1" parent="1" source="pe-foundry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B7C99;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;" value="">
+          <mxGeometry relative="1" x="-0.041" as="geometry">
+            <Array as="points">
+              <mxPoint x="315" y="870" />
+              <mxPoint x="1210" y="870" />
+              <mxPoint x="1210" y="324" />
+            </Array>
+            <mxPoint x="1420" y="324" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-mcp-pesql" edge="1" parent="1" source="app-mcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B7C99;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;exitX=0;exitY=1;exitDx=0;exitDy=0;" target="pe-sql" value="private DNS">
+          <mxGeometry relative="1" x="-0.0785" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="490" />
+              <mxPoint x="-50" y="490" />
+              <mxPoint x="-50" y="930" />
+              <mxPoint x="134" y="930" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-pesql-sql" edge="1" parent="1" source="pe-sql" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5B7C99;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="sql" value="">
+          <mxGeometry relative="1" x="0.0081" as="geometry">
+            <Array as="points">
+              <mxPoint x="134" y="840" />
+              <mxPoint x="811" y="840" />
+              <mxPoint x="811" y="460" />
+              <mxPoint x="1580" y="460" />
+              <mxPoint x="1580" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-proxy-search" edge="1" parent="1" source="proxy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=8 4;strokeColor=#C47A2C;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="search" value="allow-listed FQDN">
+          <mxGeometry relative="1" x="0.0394" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="560" />
+            </Array>
+            <mxPoint x="1320" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-mcp-search" edge="1" parent="1" source="app-mcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=8 4;strokeColor=#C47A2C;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="search" value="public">
+          <mxGeometry relative="1" x="-0.1119" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="389" />
+              <mxPoint x="780" y="500" />
+              <mxPoint x="1469" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-mcp-lang" edge="1" parent="1" source="app-mcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=8 4;strokeColor=#C47A2C;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0;exitY=1;exitDx=0;exitDy=0;" target="aUj4-uM1g2rhNdhsCUFO-5" value="public">
+          <mxGeometry relative="1" x="0.0252" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="480" />
+              <mxPoint x="1755" y="480" />
+            </Array>
+            <mxPoint x="1675" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-mcp-law" edge="1" parent="1" source="app-mcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=8 4;strokeColor=#C47A2C;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="law" value="log queries">
+          <mxGeometry relative="1" x="-0.0623" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="389" />
+              <mxPoint x="780" y="620" />
+              <mxPoint x="1755" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-lb-acr" edge="1" parent="1" source="lb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=8 4;strokeColor=#C47A2C;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontColor=#1B1F24;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="acr" value="image pull">
+          <mxGeometry relative="1" x="-0.0691" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="406" />
+              <mxPoint x="250" y="540" />
+              <mxPoint x="1233" y="540" />
+              <mxPoint x="1233" y="672" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,244 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="R0NUIRy5KXIuURW57uHq">
+    <mxGraphModel dx="2200" dy="2004" grid="1" gridSize="12" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="11NC139xCnFHO5Xm8yF0-1" edge="1" parent="1" source="pWepcrtdyff8U7Kt5eE9-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;curved=0;" target="pWepcrtdyff8U7Kt5eE9-21">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1085" y="-108" />
+              <mxPoint x="274" y="-108" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-1" parent="1" style="image;aspect=fixed;html=1;align=left;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/other/Worker_Container_App.svg;" value="&lt;b&gt;Help Desk Support Agent &amp;amp; User Interface&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;In this first release the agent and the user interface are hosted in the same Azure Container App workload.&lt;/div&gt;&lt;div&gt;In later releases the user interface is planned to be moved to a separate frontend workload.&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Agent:&lt;/div&gt;&lt;div style=&quot;&quot;&gt;- built on the Microsoft Agent Framework&amp;nbsp; (MAF)&lt;/div&gt;&lt;div style=&quot;&quot;&gt;- the agent runtime is in the container (not in Foundry)&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;User Interface:&lt;/div&gt;&lt;div style=&quot;&quot;&gt;- Gradio&lt;/div&gt;" vertex="1">
+          <mxGeometry height="66" width="200" x="110" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-38" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;curved=0;" target="pWepcrtdyff8U7Kt5eE9-9">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1164" y="353" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-39" edge="1" parent="1" source="pWepcrtdyff8U7Kt5eE9-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;curved=0;" target="pWepcrtdyff8U7Kt5eE9-18">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1204" y="353" />
+              <mxPoint x="1204" y="493" />
+            </Array>
+            <mxPoint x="1164" y="353" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-53" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;curved=0;" target="pWepcrtdyff8U7Kt5eE9-43">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1204" y="353" />
+              <mxPoint x="1204" y="-30" />
+            </Array>
+            <mxPoint x="1164" y="353" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-2" parent="1" style="image;aspect=fixed;html=1;align=left;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/other/Worker_Container_App.svg;" value="&lt;b&gt;MCP Server&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;- Built on FastMCP&lt;/div&gt;&lt;div&gt;- Tools&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp;-&amp;nbsp; get_customer&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; - update_customer&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; - search_documents&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; - get_customer_support_cases&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; - create_customer_support_case&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; - update_customer_support_case&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; - search_logs&lt;/div&gt;" vertex="1">
+          <mxGeometry height="66" width="220" x="920" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-3" parent="1" style="image;aspect=fixed;html=1;align=left;fontSize=12;image=img/lib/azure2/ai_machine_learning/AI_Foundry.svg;points=[[0.559,0,0],[0.5,0.985,0],[0.167,0.5,0],[1,0.421,0],[0.994,0.29,0],[0.968,0.612,0],[0.008,0.987,0],[0.376,0.04,0]];labelPerimeter=1;" value="&lt;b&gt;Foundry&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;- model&lt;/div&gt;&lt;div&gt;- toolbox&lt;/div&gt;&lt;div&gt;- guardrails&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="63.75999999999999" x="720" y="-20" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-37" edge="1" parent="1" source="pWepcrtdyff8U7Kt5eE9-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;curved=0;">
+          <mxGeometry relative="1" x="0.2623" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="619.5" />
+              <mxPoint x="900" y="550" />
+            </Array>
+            <mxPoint x="920" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-48" connectable="0" parent="pWepcrtdyff8U7Kt5eE9-37" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="Tool Calls" vertex="1">
+          <mxGeometry relative="1" x="0.2798" y="-4" as="geometry">
+            <mxPoint x="2" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-6" parent="1" style="image;aspect=fixed;html=1;align=left;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/other/Worker_Container_App.svg;" value="&lt;b&gt;Forensic Analysis Agent&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;The agent and the user interface are hosted in the same Azure Container App workload.&lt;/div&gt;&lt;div&gt;There is no plan to add a separate frontend UI.&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Agent:&lt;/div&gt;&lt;div style=&quot;&quot;&gt;- built on the Microsoft Agent Framework&amp;nbsp; (MAF)&lt;/div&gt;&lt;div style=&quot;&quot;&gt;- the agent runtime is in the container (not in Foundry)&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;br&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;User Interface:&lt;/div&gt;&lt;div style=&quot;&quot;&gt;- Gradio&lt;/div&gt;" vertex="1">
+          <mxGeometry height="66" width="200" x="101.88" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-28" edge="1" parent="1" source="pWepcrtdyff8U7Kt5eE9-8" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;curved=0;" target="pWepcrtdyff8U7Kt5eE9-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-29" edge="1" parent="1" source="pWepcrtdyff8U7Kt5eE9-8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;curved=0;" target="pWepcrtdyff8U7Kt5eE9-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="50" y="354" />
+              <mxPoint x="50" y="619.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-9" parent="1" style="image;sketch=0;aspect=fixed;html=1;align=left;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/mscae/SQL_Database_generic.svg;" value="&lt;div style=&quot;&quot;&gt;&lt;b style=&quot;color: light-dark(rgb(27, 31, 36), rgb(207, 211, 215));&quot;&gt;Azure SQL&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;b style=&quot;color: light-dark(rgb(27, 31, 36), rgb(207, 211, 215));&quot;&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;- Hosts the customer database&lt;/div&gt;&lt;div style=&quot;&quot;&gt;- Customer profile details&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&amp;nbsp; &amp;nbsp; - customer ID&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&amp;nbsp; &amp;nbsp; - name&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&amp;nbsp; &amp;nbsp; - email&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&amp;nbsp; &amp;nbsp; - account status&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&amp;nbsp; &amp;nbsp; - date of birth&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&amp;nbsp; &amp;nbsp; - phone number&lt;/div&gt;" vertex="1">
+          <mxGeometry height="56" width="250" x="1244" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-15" parent="1" style="image;aspect=fixed;html=1;align=left;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/analytics/Log_Analytics_Workspaces.svg;" value="&lt;b&gt;Log Analytics Workspace&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;Stores&lt;/div&gt;&lt;div&gt;- Entra ID logs&lt;/div&gt;&lt;div&gt;- Diagnostic logs from Azure resources&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; - Foundry&lt;/div&gt;" vertex="1">
+          <mxGeometry height="64" width="250" x="1234" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-18" parent="1" style="image;aspect=fixed;html=1;align=left;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/other/Worker_Container_App.svg;" value="&lt;b&gt;Customer API&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;div&gt;- built using FastAPI&lt;/div&gt;&lt;div&gt;- API endpoints&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; - GET&amp;nbsp;/customers/{customer_id}&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; - GET&amp;nbsp;/customers/{customer_id}/cases&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; - POST&amp;nbsp;/customers/{customer_id}/cases&lt;/div&gt;&lt;div&gt;&amp;nbsp; &amp;nbsp; - PATCH&amp;nbsp;/customers/{customer_id}/cases/{case_id}&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="66" width="230" x="1244" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-21" parent="1" style="image;aspect=fixed;html=1;align=left;fontSize=12;image=img/lib/azure2/ai_machine_learning/Language_Services.svg;points=[[0.5,0,0],[0.5,1,0],[0,0.5,0],[1,0.5,0],[0.99,0,0],[0.997,0.992,0],[0.005,0.995,0],[0.01,0,0]];labelPerimeter=1;" value="&lt;b&gt;Azure Language&lt;/b&gt;&lt;div&gt;- PII detection&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="68" x="240" y="-20" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-32" edge="1" parent="1" source="pWepcrtdyff8U7Kt5eE9-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.012;entryY=0.487;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;curved=0;" target="pWepcrtdyff8U7Kt5eE9-3">
+          <mxGeometry relative="1" x="0.0012" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="353" />
+              <mxPoint x="670" y="13.1" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-45" connectable="0" parent="pWepcrtdyff8U7Kt5eE9-32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="Model Calls" vertex="1">
+          <mxGeometry relative="1" x="-0.4487" y="1" as="geometry">
+            <mxPoint x="4" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-34" edge="1" parent="1" source="pWepcrtdyff8U7Kt5eE9-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.006;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;curved=0;jumpStyle=arc;jumpSize=10;" target="pWepcrtdyff8U7Kt5eE9-3">
+          <mxGeometry relative="1" x="-0.0007" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="603" />
+              <mxPoint x="670" y="14" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-47" connectable="0" parent="pWepcrtdyff8U7Kt5eE9-34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="Model Calls" vertex="1">
+          <mxGeometry relative="1" x="-0.5402" y="4" as="geometry">
+            <mxPoint x="-13" y="-9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-36" edge="1" parent="1" source="pWepcrtdyff8U7Kt5eE9-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;jumpStyle=arc;jumpSize=11;curved=0;" target="pWepcrtdyff8U7Kt5eE9-40">
+          <mxGeometry relative="1" x="-0.2659" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-46" connectable="0" parent="pWepcrtdyff8U7Kt5eE9-36" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="Tool Calls" vertex="1">
+          <mxGeometry relative="1" x="0.0781" y="-1" as="geometry">
+            <mxPoint x="15" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-49" edge="1" parent="1" source="pWepcrtdyff8U7Kt5eE9-40" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;curved=0;" target="pWepcrtdyff8U7Kt5eE9-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="56" />
+              <mxPoint x="900" y="353" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-40" parent="1" style="image;aspect=fixed;html=1;align=left;fontSize=12;image=img/lib/azure2/general/Toolbox.svg;points=[[0.502,0,0],[0.5,1,0],[0,0.6,0],[1,0.6,0],[0.992,0.212,0],[0.987,0.994,0],[0.013,0.994,0],[0.008,0.212,0]];labelPerimeter=1;" value="&lt;b&gt;Foundry Toolbox&lt;/b&gt;" vertex="1">
+          <mxGeometry height="56.00000000000001" width="64" x="790" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-41" parent="1" style="image;aspect=fixed;html=1;align=left;fontSize=12;image=img/lib/azure2/app_services/Search_Services.svg;points=[[0.512,0,0],[0.524,1,0],[0.02,0.5,0],[0.95,0.5,0],[0.69,0.077,0],[0.897,0.948,0],[0.108,0.92,0],[0.34,0.073,0]];labelPerimeter=1;" value="&lt;b&gt;AI Search&lt;/b&gt;&lt;div&gt;- holds a knowledgase of multiple indexes&lt;/div&gt;&lt;div&gt;- All 3 indexes are accessed via the Foundry toolbox&lt;/div&gt;&lt;div&gt;- Index 1 and 2 are behind the MCP server&lt;/div&gt;&lt;div&gt;- index 3 is attached as a Foundry-native tool to the toolbox&lt;/div&gt;" vertex="1">
+          <mxGeometry height="49.120000000000005" width="68" x="1340" y="-280" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-42" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=left;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.opensearch_service_index;labelPerimeter=1;" value="&lt;div&gt;&lt;b&gt;Search Index 1.&lt;/b&gt;&lt;/div&gt;- Agent A Documents" vertex="1">
+          <mxGeometry height="37" width="37" x="1452" y="-140" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-43" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=left;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.opensearch_service_index;labelPerimeter=1;" value="&lt;b&gt;Search Index 2.&lt;/b&gt;&lt;div&gt;- Agent B Documents&lt;/div&gt;" vertex="1">
+          <mxGeometry height="37" width="37" x="1452" y="-56" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-44" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=left;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.opensearch_service_index;labelPerimeter=1;" value="&lt;b&gt;Search Index 3.&lt;/b&gt;&lt;div&gt;- Agent C Documents&lt;/div&gt;" vertex="1">
+          <mxGeometry height="37" width="37" x="1452" y="38.94" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-51" edge="1" parent="1" source="pWepcrtdyff8U7Kt5eE9-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;curved=0;jumpStyle=arc;jumpSize=10;" target="pWepcrtdyff8U7Kt5eE9-42">
+          <mxGeometry relative="1" x="-0.0168" as="geometry">
+            <Array as="points">
+              <mxPoint x="1204" y="353" />
+              <mxPoint x="1204" y="-110" />
+            </Array>
+            <mxPoint x="1164" y="353" as="sourcePoint" />
+            <mxPoint x="1444" y="-79.99999999999977" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-50" edge="1" parent="1" source="pWepcrtdyff8U7Kt5eE9-40" style="rounded=1;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;curved=0;jumpStyle=arc;jumpSize=10;" target="pWepcrtdyff8U7Kt5eE9-44">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-57" edge="1" parent="1" style="endArrow=classic;html=1;rounded=1;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;entryX=0;entryY=0.5;entryDx=0;entryDy=0;curved=0;" target="pWepcrtdyff8U7Kt5eE9-15" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.0654" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="540" />
+              <mxPoint x="1200" y="752" />
+            </Array>
+            <mxPoint x="1140" y="540" as="sourcePoint" />
+            <mxPoint x="1170" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Aj4P8GbiBkzJAS656Qw8-1" parent="1" style="swimlane;startSize=26;html=1;whiteSpace=wrap;collapsible=0;container=1;pointerEvents=0;fontStyle=1;fontSize=13;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontColor=#1B1F24;strokeWidth=3;" value="&lt;font style=&quot;font-size: 22px;&quot;&gt;User Access Infrastructure&lt;/font&gt;" vertex="1">
+          <mxGeometry height="1224" width="500" x="-480" y="-324" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-27" edge="1" parent="Aj4P8GbiBkzJAS656Qw8-1" source="pWepcrtdyff8U7Kt5eE9-7" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="pWepcrtdyff8U7Kt5eE9-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-7" parent="Aj4P8GbiBkzJAS656Qw8-1" style="image;aspect=fixed;html=1;align=left;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/networking/Bastions.svg;" value="&lt;b&gt;Azure Bastion&lt;/b&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;To access the Browser VM&lt;/div&gt;" vertex="1">
+          <mxGeometry height="64" width="160" x="97" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-8" parent="Aj4P8GbiBkzJAS656Qw8-1" style="image;aspect=fixed;html=1;align=left;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/compute/Virtual_Machines_Classic.svg;" value="&lt;b&gt;Browser VM&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;The purpose of the browser VM is&lt;/div&gt;&lt;div&gt;- to interact with the Help Desk Support Agent and Forensic Analysis Agent&lt;/div&gt;&lt;div&gt;- carry out security tests against the Help Desk Support Agent&lt;/div&gt;" vertex="1">
+          <mxGeometry height="64" width="210" x="72" y="648" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-26" edge="1" parent="Aj4P8GbiBkzJAS656Qw8-1" source="pWepcrtdyff8U7Kt5eE9-24" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="pWepcrtdyff8U7Kt5eE9-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-24" parent="Aj4P8GbiBkzJAS656Qw8-1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#FFFFFF;strokeColor=#B8C0CC;fontColor=#1B1F24;fontSize=12;" value="Access via the&lt;br&gt;Azure portal" vertex="1">
+          <mxGeometry height="70" width="170" x="97" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="Aj4P8GbiBkzJAS656Qw8-6" parent="1" style="swimlane;startSize=26;html=1;whiteSpace=wrap;collapsible=0;container=1;pointerEvents=0;fontStyle=1;fontSize=13;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontColor=#1B1F24;strokeWidth=3;" value="&lt;font style=&quot;font-size: 22px;&quot;&gt;Azure Cognitive Services&lt;/font&gt;" vertex="1">
+          <mxGeometry height="532" width="1122" x="30" y="-324" as="geometry" />
+        </mxCell>
+        <mxCell id="11NC139xCnFHO5Xm8yF0-2" parent="Aj4P8GbiBkzJAS656Qw8-6" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Foundry Project Endpoint" vertex="1">
+          <mxGeometry height="30" width="102" x="606" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="Aj4P8GbiBkzJAS656Qw8-12" parent="1" style="swimlane;startSize=26;html=1;whiteSpace=wrap;collapsible=0;container=1;pointerEvents=0;fontStyle=1;fontSize=13;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontColor=#1B1F24;strokeWidth=3;" value="&lt;font style=&quot;font-size: 22px;&quot;&gt;AI Agents&lt;/font&gt;" vertex="1">
+          <mxGeometry height="600" width="615" x="30" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="Aj4P8GbiBkzJAS656Qw8-14" parent="1" style="swimlane;startSize=26;html=1;whiteSpace=wrap;collapsible=0;container=1;pointerEvents=0;fontStyle=1;fontSize=13;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontColor=#1B1F24;strokeWidth=3;" value="&lt;font style=&quot;font-size: 22px;&quot;&gt;MCP Server&lt;/font&gt;" vertex="1">
+          <mxGeometry height="600" width="288" x="864" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="Aj4P8GbiBkzJAS656Qw8-15" parent="1" style="swimlane;startSize=26;html=1;whiteSpace=wrap;collapsible=0;container=1;pointerEvents=0;fontStyle=1;fontSize=13;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontColor=#1B1F24;strokeWidth=3;" value="&lt;font style=&quot;font-size: 22px;&quot;&gt;Tools&lt;/font&gt;" vertex="1">
+          <mxGeometry height="1224" width="552" x="1176" y="-324" as="geometry" />
+        </mxCell>
+        <mxCell id="Aj4P8GbiBkzJAS656Qw8-17" parent="Aj4P8GbiBkzJAS656Qw8-15" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;opacity=0;opacityGroup=1;" value="" vertex="1">
+          <mxGeometry height="432" width="408" x="120" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="Aj4P8GbiBkzJAS656Qw8-16" parent="1" style="swimlane;startSize=26;html=1;whiteSpace=wrap;collapsible=0;container=1;pointerEvents=0;fontStyle=1;fontSize=13;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontColor=#1B1F24;strokeWidth=3;" value="&lt;font style=&quot;font-size: 22px;&quot;&gt;Supporting Infrastructure&lt;/font&gt;" vertex="1">
+          <mxGeometry height="276" width="2208" x="-480" y="924" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-10" parent="Aj4P8GbiBkzJAS656Qw8-16" style="image;aspect=fixed;html=1;align=left;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/containers/Container_Registries.svg;" value="&lt;b&gt;Azure Container Registry&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;&lt;div&gt;Hosts the container images for all container apps&lt;/div&gt;&lt;div&gt;- Customer Agent&lt;/div&gt;&lt;div&gt;- MCP Server&lt;/div&gt;&lt;div&gt;- Forensic Analysis Agent&lt;/div&gt;" vertex="1">
+          <mxGeometry height="64" width="250" x="952" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-19" parent="Aj4P8GbiBkzJAS656Qw8-16" style="image;aspect=fixed;html=1;align=left;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/devops/Application_Insights.svg;" value="&lt;b&gt;Application Insights&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;div&gt;Application Telemetry (logs and traces) from&lt;/div&gt;&lt;div&gt;- Help Desk Support Agent&lt;/div&gt;&lt;div&gt;- MCP Server&lt;/div&gt;" vertex="1">
+          <mxGeometry height="64" width="250" x="1558" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-20" parent="Aj4P8GbiBkzJAS656Qw8-16" style="image;aspect=fixed;html=1;align=left;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;fontColor=#1B1F24;image=https://app.diagrams.net/img/lib/azure2/other/Container_App_Environments.svg;" value="&lt;b&gt;Container App Job&lt;/b&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;div&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(27, 31, 36), rgb(207, 211, 215));&quot;&gt;Toolbox deployer job&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(27, 31, 36), rgb(207, 211, 215));&quot;&gt;started by the pipeline&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="210" x="1238" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-22" parent="Aj4P8GbiBkzJAS656Qw8-16" style="image;aspect=fixed;html=1;align=left;fontSize=12;image=img/lib/azure2/storage/Storage_Accounts.svg;points=[[0.5,0,0],[0.5,1,0],[0.003,0.5,0],[0.998,0.5,0],[0.985,0.007,0],[0.985,0.993,0],[0.015,0.993,0],[0.015,0.007,0]];labelPerimeter=1;" value="&lt;b&gt;Storage Account - VM Bootstrap&lt;/b&gt;&lt;div&gt;- stores the script that installs tools into the VM&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="65" x="683" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="pWepcrtdyff8U7Kt5eE9-23" parent="Aj4P8GbiBkzJAS656Qw8-16" style="image;aspect=fixed;html=1;align=left;fontSize=12;image=img/lib/azure2/storage/Storage_Accounts.svg;points=[[0.5,0,0],[0.5,1,0],[0.003,0.5,0],[0.998,0.5,0],[0.985,0.007,0],[0.985,0.993,0],[0.015,0.993,0],[0.015,0.007,0]];labelPerimeter=1;" value="&lt;b&gt;Storage Account - Terraform State&lt;/b&gt;&lt;div&gt;- Stores the Terraform state file&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="65" x="438" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="Aj4P8GbiBkzJAS656Qw8-18" edge="1" parent="1" source="pWepcrtdyff8U7Kt5eE9-1" style="endArrow=classic;html=1;rounded=1;defaultLabelBackgroundColor=page;exitX=1;exitY=1;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;entryX=0;entryY=0.5;entryDx=0;entryDy=0;curved=0;jumpStyle=arc;jumpSize=10;" target="pWepcrtdyff8U7Kt5eE9-19" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="792" y="386" />
+              <mxPoint x="792" y="888" />
+              <mxPoint x="1020" y="888" />
+              <mxPoint x="1020" y="1052" />
+            </Array>
+            <mxPoint x="516" y="554" as="sourcePoint" />
+            <mxPoint x="566" y="504" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Aj4P8GbiBkzJAS656Qw8-19" edge="1" parent="1" source="pWepcrtdyff8U7Kt5eE9-19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;curved=0;" target="pWepcrtdyff8U7Kt5eE9-15">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1536" y="1052" />
+              <mxPoint x="1536" y="752" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

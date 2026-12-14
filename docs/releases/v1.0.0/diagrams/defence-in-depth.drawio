@@ -1,0 +1,226 @@
+<mxfile host="Electron" agent="Cursor">
+  <diagram id="defence-in-depth" name="Defence in Depth">
+    <mxGraphModel dx="1040" dy="632" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="980" pageHeight="820" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#0F172A;" value="Defence in Depth" vertex="1">
+          <mxGeometry height="32" width="420" x="24" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#475569;" value="Agentic Security Lab. Outer controls sit at the top. Arrows show which layer mitigates each threat." vertex="1">
+          <mxGeometry height="22" width="700" x="24" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="h_layers" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#0F172A;" value="Control layers" vertex="1">
+          <mxGeometry height="20" width="200" x="24" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="h_threats" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#0F172A;" value="Threats mitigated" vertex="1">
+          <mxGeometry height="20" width="220" x="720" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_net" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E8EEF5;strokeColor=#1E3A5F;strokeWidth=1.5;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="70" width="568" x="24" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="h_net" parent="lane_net" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#1E3A5F;strokeColor=none;fontColor=#FFFFFF;fontSize=13;fontStyle=1;" value="1  Network" vertex="1">
+          <mxGeometry height="42" width="112" x="10" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_net1" parent="lane_net" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E3A5F;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;VNet isolation&lt;/b&gt;&lt;div&gt;(private Azure network)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="136" x="132" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_net2" parent="lane_net" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E3A5F;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Internal MCP ingress&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="136" x="276" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_net3" parent="lane_net" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=default;fontColor=#0F172A;fontSize=12;strokeWidth=1;" value="&lt;b&gt;Restricted access&lt;/b&gt;&lt;div&gt;(limited outbound access - Foundry)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="136" x="420" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_id" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E7F1FA;strokeColor=#1D4E89;strokeWidth=1.5;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="70" width="568" x="24" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="h_id" parent="lane_id" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#1D4E89;strokeColor=none;fontColor=#FFFFFF;fontSize=13;fontStyle=1;" value="2  Identity" vertex="1">
+          <mxGeometry height="42" width="112" x="10" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_id1" parent="lane_id" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4E89;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Managed identity&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="136" x="132" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_id2" parent="lane_id" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4E89;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Entra app roles&lt;/b&gt;&lt;div&gt;(built-in and custom)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="136" x="276" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_id3" parent="lane_id" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=light-dark(#ff0000, #8ab4e7);fontColor=#0F172A;fontSize=12;strokeWidth=2;" value="&lt;b&gt;On-behalf-of&lt;/b&gt;&lt;div&gt;(not used in this release&lt;/div&gt;&lt;div&gt;the closes is the agentic identity)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="136" x="420" y="6" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_app" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E7F6EE;strokeColor=#1F6B4A;strokeWidth=1.5;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="84" width="568" x="20" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="h_app" parent="lane_app" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#1F6B4A;strokeColor=none;fontColor=#FFFFFF;fontSize=13;fontStyle=1;" value="3  Application" vertex="1">
+          <mxGeometry height="42" width="112" x="10" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_app1" parent="lane_app" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=light-dark(#000000,#70B194);fontColor=#0F172A;fontSize=12;strokeWidth=1;" value="&lt;b&gt;Input validation&lt;/b&gt;&lt;div&gt;(update_customer, search_logs tools&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="136" x="132" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_app2" parent="lane_app" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F6B4A;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Authorization&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="136" x="276" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_app3" parent="lane_app" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F6B4A;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Tool restrictions&lt;/b&gt;&lt;div&gt;(MCP server enforced role based tool restrictions)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="136" x="420" y="7" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ai" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F3EEF8;strokeColor=#5B3A8C;strokeWidth=1.5;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="70" width="568" x="20" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="h_ai" parent="lane_ai" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#5B3A8C;strokeColor=none;fontColor=#FFFFFF;fontSize=13;fontStyle=1;" value="4  AI security" vertex="1">
+          <mxGeometry height="42" width="112" x="10" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ai1" parent="lane_ai" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B3A8C;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Prompt Shield&lt;/b&gt;&lt;div&gt;Direct and Indirect prompt injection controls&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="402" x="140" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_tool" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFF6E8;strokeColor=#9A5B12;strokeWidth=1.5;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="70" width="568" x="20" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="h_tool" parent="lane_tool" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#9A5B12;strokeColor=none;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" value="5  Tool execution" vertex="1">
+          <mxGeometry height="42" width="112" x="10" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_tool1" parent="lane_tool" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9A5B12;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Human approval&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="170" x="140" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_tool2" parent="lane_tool" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9A5B12;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Restricted tool access&lt;/b&gt;&lt;div&gt;(not every tool is offered to each agent)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="220" x="322" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_data" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F6EEF8;strokeColor=#6B3FA0;strokeWidth=1.5;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="70" width="568" x="20" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="h_data" parent="lane_data" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#6B3FA0;strokeColor=none;fontColor=#FFFFFF;fontSize=13;fontStyle=1;" value="6  Data" vertex="1">
+          <mxGeometry height="42" width="112" x="10" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_data1" parent="lane_data" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6B3FA0;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;RBAC&lt;/b&gt;&lt;div&gt;(built-in and custom roles, Search, MCP, Log Analytics SQL)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="58" width="118" x="130" y="6" as="geometry" />
+        </mxCell>
+        <mxCell id="c_data2" parent="lane_data" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6B3FA0;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Permissions on stored data &lt;/b&gt;(SQL, Customer API, AI Search)" vertex="1">
+          <mxGeometry height="42" width="170" x="386" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="ge3BAzqYI1RSuhuvfABS-3" parent="lane_data" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B3A8C;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Azure Language&lt;/b&gt;&lt;div&gt;PII controls&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="112" x="256" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_mon" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E6F6F4;strokeColor=#0F6E6A;strokeWidth=1.5;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="70" width="568" x="20" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="h_mon" parent="lane_mon" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#0F6E6A;strokeColor=none;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" value="7  Monitoring" vertex="1">
+          <mxGeometry height="42" width="112" x="10" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mon1" parent="lane_mon" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F6E6A;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Diagnostic Logs&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="112" x="132" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mon2" parent="lane_mon" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F6E6A;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Application Insights&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="94" x="260" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mon3" parent="lane_mon" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F6E6A;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Entra ID logs&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="94" x="365" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="ge3BAzqYI1RSuhuvfABS-9" parent="lane_mon" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=light-dark(#ff0000, #61b2af);fontColor=#0F172A;fontSize=12;strokeWidth=2;" value="&lt;b&gt;Security Alerts&lt;/b&gt;&lt;div&gt;(not in this release)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="94" x="470" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_inv" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#1F6B45;strokeWidth=1.5;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="70" width="568" x="20" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="h_inv" parent="lane_inv" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#1F6B45;strokeColor=none;fontColor=#FFFFFF;fontSize=12;fontStyle=1;" value="8  Investigation" vertex="1">
+          <mxGeometry height="42" width="112" x="10" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_inv1" parent="lane_inv" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F6B45;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Log Analytics&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="136" x="190" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="c_inv2" parent="lane_inv" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F6B45;fontColor=#0F172A;fontSize=12;" value="&lt;b&gt;Forensic analyst&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="136" x="370" y="14" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mcp" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E8F1FA;strokeColor=#1D4E89;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;fontStyle=1;" value="Malicious MCP invocation" vertex="1">
+          <mxGeometry height="58" width="220" x="720" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="t_data" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F6EEF8;strokeColor=#6B3FA0;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;fontStyle=1;" value="Unauthorized data access" vertex="1">
+          <mxGeometry height="58" width="220" x="716" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="t_pi" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF1E8;strokeColor=#C2410C;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;fontStyle=1;" value="Prompt injection" vertex="1">
+          <mxGeometry height="58" width="220" x="716" y="474" as="geometry" />
+        </mxCell>
+        <mxCell id="t_tool" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FDECEC;strokeColor=#B91C1C;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;fontStyle=1;" value="Unauthorized tool execution" vertex="1">
+          <mxGeometry height="58" width="220" x="716" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="t_beh" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E6F6F4;strokeColor=#0F766E;strokeWidth=1.5;fontColor=#0F172A;fontSize=13;fontStyle=1;" value="Suspicious agent behaviour" vertex="1">
+          <mxGeometry height="58" width="220" x="716" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mcp_net" edge="1" parent="1" source="t_mcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.75;strokeColor=#1D4E89;fontSize=11;fontColor=#1D4E89;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;" target="lane_net" value="network isolation">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="656" y="129" />
+              <mxPoint x="656" y="70" />
+              <mxPoint x="308" y="70" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mcp_id" edge="1" parent="1" source="t_mcp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.75;strokeColor=#1D4E89;fontSize=11;fontColor=#1D4E89;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;" target="lane_id" value="authentication">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="656" y="129" />
+              <mxPoint x="656" y="180" />
+              <mxPoint x="308" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_data_id" edge="1" parent="1" source="t_data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.75;strokeColor=#6B3FA0;fontSize=11;fontColor=#6B3FA0;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;" value="identity">
+          <mxGeometry relative="1" x="0.0022" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="319" />
+              <mxPoint x="660" y="290" />
+              <mxPoint x="304" y="290" />
+            </Array>
+            <mxPoint x="304" y="312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_data_data" edge="1" parent="1" source="t_data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.75;strokeColor=#6B3FA0;fontSize=11;fontColor=#6B3FA0;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;" target="lane_data" value="resource permissions">
+          <mxGeometry relative="1" x="-0.0314" as="geometry">
+            <Array as="points">
+              <mxPoint x="659" y="319" />
+              <mxPoint x="659" y="800" />
+              <mxPoint x="304" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_pi_ai" edge="1" parent="1" source="t_pi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.75;strokeColor=#C2410C;fontSize=11;fontColor=#C2410C;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;" target="lane_ai" value="Prompt Shield">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tool_app" edge="1" parent="1" source="t_tool" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.75;strokeColor=#B91C1C;fontSize=11;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="lane_ai" value="authorization">
+          <mxGeometry relative="1" x="0.2787" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="610" y="617" />
+              <mxPoint x="610" y="440" />
+              <mxPoint x="304" y="440" />
+            </Array>
+            <mxPoint x="304" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_tool_tool" edge="1" parent="1" source="t_tool" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.75;strokeColor=#B91C1C;fontSize=11;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="lane_tool" value="human approval">
+          <mxGeometry relative="1" x="-0.0282" as="geometry">
+            <Array as="points">
+              <mxPoint x="716" y="680" />
+              <mxPoint x="304" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_beh_mon" edge="1" parent="1" source="t_beh" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.75;strokeColor=#0F766E;fontSize=11;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;" target="lane_mon" value="telemetry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="304" y="920" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_beh_inv" edge="1" parent="1" source="t_beh" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.75;strokeColor=#0F766E;fontSize=11;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=8;curved=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="lane_inv" value="forensic investigation">
+          <mxGeometry relative="1" x="0.0334" as="geometry">
+            <Array as="points">
+              <mxPoint x="826" y="1090" />
+              <mxPoint x="304" y="1090" />
+            </Array>
+            <mxPoint x="826" y="988.0000000000002" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;" value="Arrow colour matches the threat. Prompt injection is also covered by the indirect prompt injection controls in the AI security layer." vertex="1">
+          <mxGeometry height="28" width="900" x="20" y="1034" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

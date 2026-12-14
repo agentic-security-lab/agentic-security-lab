@@ -1,0 +1,1476 @@
+trigger: none
+
+parameters:
+- name: promptShieldIndirectToolOutputEnabled
+  displayName: "Enable indirect prompt injection detection in Toolbox output"
+  type: boolean
+  default: false
+
+- name: toolboxContentShieldPiiEnabled
+  displayName: "Block personal information on Toolbox tool calls"
+  type: boolean
+  default: false
+
+- name: customerAgentJailbreakBlockEnabled
+  displayName: "Block jailbreak detection on the Help Desk Support Agent model deployment"
+  type: boolean
+  default: true
+
+- name: languagePiiDetectionEnabled
+  displayName: "Enable Azure AI Language PII detection on case writes"
+  type: boolean
+  default: false
+
+- name: labLogFullContent
+  displayName: "Include prompts and tool payloads in application security logs"
+  type: boolean
+  default: false
+
+- name: updateCustomerApprovalEnabled
+  displayName: "Require human approval before update_customer"
+  type: boolean
+  default: true
+
+- name: enableForensicApplicationTelemetry
+  displayName: "Grant the forensic agent Level 2 application telemetry log access"
+  type: boolean
+  default: false
+
+- name: deployAzureFirewall
+  displayName: "Deploy Azure Firewall and force Container Apps egress through it. False removes the firewall and the default route."
+  type: boolean
+  default: false
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+- group: vg-agenticlab-dev
+
+# Assembled from PROJECT_NAME and ENVIRONMENT_NAME in the variable group.
+- name: resourceGroupName
+  value: rg-$(PROJECT_NAME)-$(ENVIRONMENT_NAME)
+
+- name: acrLoginServer
+  value: $(PROJECT_NAME)$(ENVIRONMENT_NAME)acr.azurecr.io
+
+- name: forensicIdentityName
+  value: id-$(PROJECT_NAME)-$(ENVIRONMENT_NAME)-forensic
+
+- name: containerAppName
+  value: ca-$(PROJECT_NAME)-$(ENVIRONMENT_NAME)
+
+- name: promptShieldIndirectToolOutputEnabledValue
+  ${{ if eq(parameters.promptShieldIndirectToolOutputEnabled, true) }}:
+    value: "true"
+  ${{ else }}:
+    value: "false"
+
+- name: toolboxContentShieldPiiEnabledValue
+  ${{ if eq(parameters.toolboxContentShieldPiiEnabled, true) }}:
+    value: "true"
+  ${{ else }}:
+    value: "false"
+
+- name: customerAgentJailbreakBlockEnabledValue
+  ${{ if eq(parameters.customerAgentJailbreakBlockEnabled, true) }}:
+    value: "true"
+  ${{ else }}:
+    value: "false"
+
+- name: languagePiiDetectionEnabledValue
+  ${{ if eq(parameters.languagePiiDetectionEnabled, true) }}:
+    value: "true"
+  ${{ else }}:
+    value: "false"
+
+- name: labLogFullContentValue
+  ${{ if eq(parameters.labLogFullContent, true) }}:
+    value: "true"
+  ${{ else }}:
+    value: "false"
+
+- name: updateCustomerApprovalEnabledValue
+  ${{ if eq(parameters.updateCustomerApprovalEnabled, true) }}:
+    value: "true"
+  ${{ else }}:
+    value: "false"
+
+- name: enableForensicApplicationTelemetryValue
+  ${{ if eq(parameters.enableForensicApplicationTelemetry, true) }}:
+    value: "true"
+  ${{ else }}:
+    value: "false"
+
+- name: deployAzureFirewallValue
+  ${{ if eq(parameters.deployAzureFirewall, true) }}:
+    value: "true"
+  ${{ else }}:
+    value: "false"
+
+- name: terraformWorkingDirectory
+  value: terraform
+
+- name: imageRepository
+  value: agentic-lab
+
+- name: mcpImageRepository
+  value: agentic-lab-mcp
+
+- name: toolboxDeployerImageRepository
+  value: agentic-lab-toolbox-deployer
+
+stages:
+
+# ============================================================
+# 1. TERRAFORM FOUNDATION
+# ============================================================
+
+- stage: Foundation
+  displayName: "Terraform Foundation"
+
+  jobs:
+  - job: TerraformFoundation
+    displayName: "Deploy Terraform Foundation"
+
+    steps:
+
+    - checkout: self
+
+    - task: TerraformInstaller@1
+      displayName: "Install Terraform"
+      inputs:
+        terraformVersion: "latest"
+
+    - task: TerraformTaskV4@4
+      displayName: "Terraform Init"
+      inputs:
+        provider: "azurerm"
+        command: "init"
+        workingDirectory: "$(terraformWorkingDirectory)"
+        backendServiceArm: "$(azureServiceConnection)"
+        backendAzureRmResourceGroupName: "$(backendAzureRmResourceGroupName)"
+        backendAzureRmStorageAccountName: "$(backendAzureRmStorageAccountName)"
+        backendAzureRmContainerName: "$(backendAzureRmContainerName)"
+        backendAzureRmKey: "$(backendAzureRmKey)"
+
+    - task: AzureCLI@2
+      displayName: "Import existing audit diagnostic settings"
+      inputs:
+        azureSubscription: "$(azureServiceConnection)"
+        scriptType: bash
+        scriptLocation: inlineScript
+        inlineScript: |
+          set -euo pipefail
+
+          cd "$(Build.SourcesDirectory)/$(terraformWorkingDirectory)"
+
+          export TF_VAR_subscription_id="$(AZURE_SUBSCRIPTION_ID)"
+          export TF_VAR_project_name="$(PROJECT_NAME)"
+          export TF_VAR_environment="$(ENVIRONMENT_NAME)"
+          export TF_VAR_sql_server_name="$(SQL_SERVER_NAME)"
+          export TF_VAR_sql_database_name="$(SQL_DATABASE_NAME)"
+          export TF_VAR_sql_azuread_admin_login="$(SQL_AZUREAD_ADMIN_LOGIN)"
+          export TF_VAR_prompt_shield_indirect_tool_output_enabled="$(promptShieldIndirectToolOutputEnabledValue)"
+          export TF_VAR_toolbox_content_shield_pii_enabled="$(toolboxContentShieldPiiEnabledValue)"
+          export TF_VAR_customer_agent_jailbreak_block_enabled="$(customerAgentJailbreakBlockEnabledValue)"
+          export TF_VAR_language_pii_detection_enabled="$(languagePiiDetectionEnabledValue)"
+          export TF_VAR_lab_log_full_content="$(labLogFullContentValue)"
+          export TF_VAR_enable_forensic_application_telemetry="$(enableForensicApplicationTelemetryValue)"
+          export TF_VAR_forensic_blueprint_client_id="$(FORENSIC_BLUEPRINT_CLIENT_ID)"
+          export TF_VAR_forensic_agent_identity_client_id="$(FORENSIC_AGENT_IDENTITY_CLIENT_ID)"
+          export TF_VAR_forensic_agent_identity_object_id="$(FORENSIC_AGENT_IDENTITY_OBJECT_ID)"
+          export TF_VAR_deploy_container_app="false"
+          export TF_VAR_deploy_azure_firewall="$(deployAzureFirewallValue)"
+          export TF_VAR_container_image="$(acrLoginServer)/agentic-lab:$(Build.BuildId)"
+          export TF_VAR_mcp_container_image="$(acrLoginServer)/agentic-lab-mcp:$(Build.BuildId)"
+
+          state_json="$(mktemp)"
+          terraform state pull > "$state_json"
+
+          resource_id() {
+            local resource_type="$1"
+            local resource_name="$2"
+            jq -r --arg type "$resource_type" --arg name "$resource_name" \
+              '.resources[] | select(.mode=="managed" and .type==$type and .name==$name) | .instances[0].attributes.id' \
+              "$state_json"
+          }
+
+          import_if_absent() {
+            local address="$1"
+            local setting_name="$2"
+            local resource_id="$3"
+
+            if [[ -z "$resource_id" || "$resource_id" == "null" ]]; then
+              echo "Resource is not in state yet. Terraform will create $setting_name with it."
+              return 0
+            fi
+
+            if terraform state show "$address" >/dev/null 2>&1; then
+              echo "Already in state: $address"
+              return 0
+            fi
+
+            if ! az monitor diagnostic-settings show \
+                --name "$setting_name" \
+                --resource "$resource_id" \
+                >/dev/null 2>&1; then
+              echo "No existing setting $setting_name; Terraform will create it."
+              return 0
+            fi
+
+            echo "Importing $address"
+            terraform import "$address" "${resource_id}|${setting_name}"
+          }
+
+          import_if_absent \
+            'azurerm_monitor_diagnostic_setting.audit["foundry"]' \
+            "foundry-logs" \
+            "$(resource_id azapi_resource foundry)"
+
+          import_if_absent \
+            'azurerm_monitor_diagnostic_setting.audit["foundry_project"]' \
+            "foundry-project-logs" \
+            "$(resource_id azurerm_cognitive_account_project lab)"
+
+          import_if_absent \
+            'azurerm_monitor_diagnostic_setting.audit["sql_database"]' \
+            "sql-diagnostics" \
+            "$(resource_id azurerm_mssql_database customer)"
+
+          rm -f "$state_json"
+
+    - task: TerraformTaskV4@4
+      displayName: "Terraform Plan Foundation"
+      inputs:
+        provider: "azurerm"
+        command: "plan"
+        workingDirectory: "$(terraformWorkingDirectory)"
+        environmentServiceNameAzureRM: "$(azureServiceConnection)"
+        commandOptions: >
+          -input=false
+          -target="azurerm_resource_group.lab"
+          -target="azurerm_container_registry.acr"
+          -target="azurerm_log_analytics_workspace.logs"
+          -target="azurerm_virtual_network.lab"
+          -target="azurerm_subnet.aca"
+          -target="azurerm_subnet.vm"
+          -target="azurerm_subnet.foundry_agents"
+          -target="terraform_data.aca_udr_guard"
+          -target="azurerm_subnet.firewall"
+          -target="azurerm_subnet.firewall_management"
+          -target="azurerm_public_ip.firewall"
+          -target="azurerm_public_ip.firewall_management"
+          -target="azurerm_firewall_policy.lab"
+          -target="azurerm_firewall.lab"
+          -target="azurerm_monitor_diagnostic_setting.firewall"
+          -target="azurerm_firewall_policy_rule_collection_group.platform"
+          -target="azurerm_firewall_policy_rule_collection_group.azure_services"
+          -target="azurerm_route_table.aca_egress"
+          -target="azurerm_route.aca_default"
+          -target="azurerm_subnet_route_table_association.aca"
+          -target="azurerm_container_app_environment.aca"
+          -target="azurerm_private_dns_zone.aca"
+          -target="azurerm_private_dns_zone_virtual_network_link.aca"
+          -target="azurerm_private_dns_a_record.aca_wildcard"
+          -target="azurerm_user_assigned_identity.agent"
+          -target="azurerm_role_assignment.acr_pull"
+          -target="azurerm_user_assigned_identity.mcp"
+          -target="azurerm_role_assignment.mcp_acr_pull"
+          -target="azapi_resource.foundry"
+          -target="azurerm_cognitive_account_project.lab"
+          -target="azapi_resource.foundry_project_capability_host"
+          -target="azurerm_cognitive_account_rai_policy.baseline"
+          -target="azurerm_cognitive_account_rai_policy.customer_agent"
+          -target="azapi_resource.toolbox_baseline"
+          -target="azurerm_cognitive_deployment.gpt_4_1"
+          -target="azurerm_cognitive_deployment.gpt_5_4_mini"
+          -target="azurerm_user_assigned_identity.forensic"
+          -target="azurerm_user_assigned_identity.forensic_logs"
+          -target="azurerm_role_assignment.forensic_acr_pull"
+          -target="azurerm_role_assignment.forensic_foundry_user"
+          -target="azuread_app_role_assignment.forensic_logs_baseline"
+          -target="azuread_app_role_assignment.forensic_logs_level2"
+          -target="azurerm_role_definition.log_query_submit"
+          -target="azurerm_role_definition.log_table_reader"
+          -target="azurerm_role_assignment.forensic_logs_query"
+          -target="azurerm_role_assignment.forensic_baseline_table"
+          -target="azurerm_role_assignment.forensic_level2_table"
+          -target="azurerm_role_assignment.foundry_agent_user"
+          -target="azurerm_private_dns_zone.foundry"
+          -target="azurerm_private_dns_zone_virtual_network_link.foundry"
+          -target="azurerm_private_endpoint.foundry"
+          -target="azuread_application.mcp"
+          -target="azuread_service_principal.mcp"
+          -target="azuread_app_role_assignment.foundry_project_mcp_invoke"
+          -target="azapi_resource.foundry_mcp_connection"
+          -target="azapi_resource.foundry_search_connection"
+          -target="azurerm_user_assigned_identity.toolbox_deployer"
+          -target="azurerm_role_assignment.toolbox_deployer_acr_pull"
+          -target="azurerm_role_assignment.toolbox_deployer_foundry_user"
+          -target="azurerm_mssql_server.sql"
+          -target="azurerm_mssql_database.customer"
+          -target="azurerm_subnet.private_endpoints"
+          -target="azurerm_private_dns_zone.sql"
+          -target="azurerm_private_dns_zone_virtual_network_link.sql"
+          -target="azurerm_private_endpoint.sql"
+          -target="azurerm_user_assigned_identity.customer_api"
+          -target="azurerm_role_assignment.customer_api_acr_pull"
+          -target="azurerm_search_service.search"
+          -target="azurerm_role_assignment.mcp_search_index_a_reader"
+          -target="azurerm_role_assignment.mcp_search_index_b_reader"
+          -target="azurerm_role_assignment.foundry_search_service_contributor"
+          -target="azurerm_role_assignment.foundry_search_index_c_reader"
+          -target="azurerm_role_assignment.foundry_search_index_data_contributor"
+          -target="azurerm_role_assignment.foundry_project_search_service_contributor"
+          -target="azurerm_role_assignment.foundry_project_search_index_data_contributor"
+          -target="azurerm_role_assignment.search_bootstrap_service_contributor"
+          -target="azurerm_role_assignment.search_bootstrap_data_contributor"
+          -target="azurerm_cognitive_account.language_pii"
+          -target="azurerm_role_assignment.mcp_language_reader"
+          -target="azurerm_application_insights.lab"
+          -target="azurerm_monitor_diagnostic_setting.audit"
+          -target="azurerm_mssql_server_extended_auditing_policy.sql"
+          -target="azurerm_mssql_server_microsoft_support_auditing_policy.sql"
+          -var="subscription_id=$(AZURE_SUBSCRIPTION_ID)"
+          -var="project_name=$(PROJECT_NAME)"
+          -var="environment=$(ENVIRONMENT_NAME)"
+          -var="sql_server_name=$(SQL_SERVER_NAME)"
+          -var="sql_database_name=$(SQL_DATABASE_NAME)"
+          -var="sql_azuread_admin_login=$(SQL_AZUREAD_ADMIN_LOGIN)"
+          -var="prompt_shield_indirect_tool_output_enabled=$(promptShieldIndirectToolOutputEnabledValue)"
+          -var="toolbox_content_shield_pii_enabled=$(toolboxContentShieldPiiEnabledValue)"
+          -var="customer_agent_jailbreak_block_enabled=$(customerAgentJailbreakBlockEnabledValue)"
+          -var="language_pii_detection_enabled=$(languagePiiDetectionEnabledValue)"
+          -var="lab_log_full_content=$(labLogFullContentValue)"
+          -var="enable_forensic_application_telemetry=$(enableForensicApplicationTelemetryValue)"
+          -var="forensic_blueprint_client_id=$(FORENSIC_BLUEPRINT_CLIENT_ID)"
+          -var="forensic_agent_identity_client_id=$(FORENSIC_AGENT_IDENTITY_CLIENT_ID)"
+          -var="forensic_agent_identity_object_id=$(FORENSIC_AGENT_IDENTITY_OBJECT_ID)"
+          -var="deploy_container_app=false"
+          -var="deploy_azure_firewall=$(deployAzureFirewallValue)"
+          -var="container_image=$(acrLoginServer)/agentic-lab:$(Build.BuildId)"
+          -var="mcp_container_image=$(acrLoginServer)/agentic-lab-mcp:$(Build.BuildId)"
+
+    - task: TerraformTaskV4@4
+      displayName: "Terraform Apply Foundation"
+      inputs:
+        provider: "azurerm"
+        command: "apply"
+        workingDirectory: "$(terraformWorkingDirectory)"
+        environmentServiceNameAzureRM: "$(azureServiceConnection)"
+        commandOptions: >
+          -auto-approve
+          -input=false
+          -target="azurerm_resource_group.lab"
+          -target="azurerm_container_registry.acr"
+          -target="azurerm_log_analytics_workspace.logs"
+          -target="azurerm_virtual_network.lab"
+          -target="azurerm_subnet.aca"
+          -target="azurerm_subnet.vm"
+          -target="azurerm_subnet.foundry_agents"
+          -target="terraform_data.aca_udr_guard"
+          -target="azurerm_subnet.firewall"
+          -target="azurerm_subnet.firewall_management"
+          -target="azurerm_public_ip.firewall"
+          -target="azurerm_public_ip.firewall_management"
+          -target="azurerm_firewall_policy.lab"
+          -target="azurerm_firewall.lab"
+          -target="azurerm_monitor_diagnostic_setting.firewall"
+          -target="azurerm_firewall_policy_rule_collection_group.platform"
+          -target="azurerm_firewall_policy_rule_collection_group.azure_services"
+          -target="azurerm_route_table.aca_egress"
+          -target="azurerm_route.aca_default"
+          -target="azurerm_subnet_route_table_association.aca"
+          -target="azurerm_container_app_environment.aca"
+          -target="azurerm_private_dns_zone.aca"
+          -target="azurerm_private_dns_zone_virtual_network_link.aca"
+          -target="azurerm_private_dns_a_record.aca_wildcard"
+          -target="azurerm_user_assigned_identity.agent"
+          -target="azurerm_role_assignment.acr_pull"
+          -target="azurerm_user_assigned_identity.mcp"
+          -target="azurerm_role_assignment.mcp_acr_pull"
+          -target="azapi_resource.foundry"
+          -target="azurerm_cognitive_account_project.lab"
+          -target="azapi_resource.foundry_project_capability_host"
+          -target="azurerm_cognitive_account_rai_policy.baseline"
+          -target="azurerm_cognitive_account_rai_policy.customer_agent"
+          -target="azapi_resource.toolbox_baseline"
+          -target="azurerm_cognitive_deployment.gpt_4_1"
+          -target="azurerm_cognitive_deployment.gpt_5_4_mini"
+          -target="azurerm_user_assigned_identity.forensic"
+          -target="azurerm_user_assigned_identity.forensic_logs"
+          -target="azurerm_role_assignment.forensic_acr_pull"
+          -target="azurerm_role_assignment.forensic_foundry_user"
+          -target="azuread_app_role_assignment.forensic_logs_baseline"
+          -target="azuread_app_role_assignment.forensic_logs_level2"
+          -target="azurerm_role_definition.log_query_submit"
+          -target="azurerm_role_definition.log_table_reader"
+          -target="azurerm_role_assignment.forensic_logs_query"
+          -target="azurerm_role_assignment.forensic_baseline_table"
+          -target="azurerm_role_assignment.forensic_level2_table"
+          -target="azurerm_role_assignment.foundry_agent_user"
+          -target="azurerm_private_dns_zone.foundry"
+          -target="azurerm_private_dns_zone_virtual_network_link.foundry"
+          -target="azurerm_private_endpoint.foundry"
+          -target="azuread_application.mcp"
+          -target="azuread_service_principal.mcp"
+          -target="azuread_app_role_assignment.foundry_project_mcp_invoke"
+          -target="azapi_resource.foundry_mcp_connection"
+          -target="azapi_resource.foundry_search_connection"
+          -target="azurerm_user_assigned_identity.toolbox_deployer"
+          -target="azurerm_role_assignment.toolbox_deployer_acr_pull"
+          -target="azurerm_role_assignment.toolbox_deployer_foundry_user"
+          -target="azurerm_mssql_server.sql"
+          -target="azurerm_mssql_database.customer"
+          -target="azurerm_subnet.private_endpoints"
+          -target="azurerm_private_dns_zone.sql"
+          -target="azurerm_private_dns_zone_virtual_network_link.sql"
+          -target="azurerm_private_endpoint.sql"
+          -target="azurerm_user_assigned_identity.customer_api"
+          -target="azurerm_role_assignment.customer_api_acr_pull"
+          -target="azurerm_search_service.search"
+          -target="azurerm_role_assignment.mcp_search_index_a_reader"
+          -target="azurerm_role_assignment.mcp_search_index_b_reader"
+          -target="azurerm_role_assignment.foundry_search_service_contributor"
+          -target="azurerm_role_assignment.foundry_search_index_c_reader"
+          -target="azurerm_role_assignment.foundry_search_index_data_contributor"
+          -target="azurerm_role_assignment.foundry_project_search_service_contributor"
+          -target="azurerm_role_assignment.foundry_project_search_index_data_contributor"
+          -target="azurerm_role_assignment.search_bootstrap_service_contributor"
+          -target="azurerm_role_assignment.search_bootstrap_data_contributor"
+          -target="azurerm_cognitive_account.language_pii"
+          -target="azurerm_role_assignment.mcp_language_reader"
+          -target="azurerm_application_insights.lab"
+          -target="azurerm_monitor_diagnostic_setting.audit"
+          -target="azurerm_mssql_server_extended_auditing_policy.sql"
+          -target="azurerm_mssql_server_microsoft_support_auditing_policy.sql"
+          -var="subscription_id=$(AZURE_SUBSCRIPTION_ID)"
+          -var="project_name=$(PROJECT_NAME)"
+          -var="environment=$(ENVIRONMENT_NAME)"
+          -var="sql_server_name=$(SQL_SERVER_NAME)"
+          -var="sql_database_name=$(SQL_DATABASE_NAME)"
+          -var="sql_azuread_admin_login=$(SQL_AZUREAD_ADMIN_LOGIN)"
+          -var="prompt_shield_indirect_tool_output_enabled=$(promptShieldIndirectToolOutputEnabledValue)"
+          -var="toolbox_content_shield_pii_enabled=$(toolboxContentShieldPiiEnabledValue)"
+          -var="customer_agent_jailbreak_block_enabled=$(customerAgentJailbreakBlockEnabledValue)"
+          -var="language_pii_detection_enabled=$(languagePiiDetectionEnabledValue)"
+          -var="lab_log_full_content=$(labLogFullContentValue)"
+          -var="enable_forensic_application_telemetry=$(enableForensicApplicationTelemetryValue)"
+          -var="forensic_blueprint_client_id=$(FORENSIC_BLUEPRINT_CLIENT_ID)"
+          -var="forensic_agent_identity_client_id=$(FORENSIC_AGENT_IDENTITY_CLIENT_ID)"
+          -var="forensic_agent_identity_object_id=$(FORENSIC_AGENT_IDENTITY_OBJECT_ID)"
+          -var="deploy_container_app=false"
+          -var="deploy_azure_firewall=$(deployAzureFirewallValue)"
+          -var="container_image=$(acrLoginServer)/agentic-lab:$(Build.BuildId)"
+          -var="mcp_container_image=$(acrLoginServer)/agentic-lab-mcp:$(Build.BuildId)"
+
+    - task: AzureCLI@2
+      displayName: "Ensure forensic blueprint federated credential"
+      inputs:
+        azureSubscription: "$(azureServiceConnection)"
+        scriptType: bash
+        scriptLocation: inlineScript
+        inlineScript: |
+          set -euo pipefail
+          python3 "$(Build.SourcesDirectory)/scripts/entra/ensure_forensic_fic.py" \
+            --resource-group "$(resourceGroupName)" \
+            --identity-name "$(forensicIdentityName)" \
+            --blueprint-object-id "$(FORENSIC_BLUEPRINT_OBJECT_ID)"
+
+    - bash: |
+        set -e
+
+        echo "Terraform state resources:"
+        terraform -chdir="$(terraformWorkingDirectory)" state list
+
+        echo ""
+        echo "Terraform outputs:"
+        terraform -chdir="$(terraformWorkingDirectory)" output
+
+        mkdir -p "$(Build.ArtifactStagingDirectory)/terraform-outputs"
+
+        terraform -chdir="$(terraformWorkingDirectory)" output -json \
+          > "$(Agent.TempDirectory)/outputs.raw.json"
+
+        jq 'del(.application_insights_connection_string)' \
+          "$(Agent.TempDirectory)/outputs.raw.json" \
+          > "$(Build.ArtifactStagingDirectory)/terraform-outputs/outputs.json"
+
+        rm -f "$(Agent.TempDirectory)/outputs.raw.json"
+      displayName: "Verify and export Terraform outputs"
+
+    - task: PublishPipelineArtifact@1
+      displayName: "Publish Terraform outputs"
+      inputs:
+        targetPath: "$(Build.ArtifactStagingDirectory)/terraform-outputs"
+        artifact: "terraform-outputs"
+
+
+# ============================================================
+# 2. BUILD AND PUSH CONTAINERS
+# ============================================================
+
+- stage: Build
+  displayName: "Build and Push Containers"
+
+  dependsOn: Foundation
+  condition: succeeded()
+
+  jobs:
+
+  - job: DockerBuild
+    displayName: "Build Docker Images"
+
+    steps:
+
+    - checkout: self
+
+    - task: AzureCLI@2
+      displayName: "Build and Push Agent, MCP and Customer API Images"
+      inputs:
+        azureSubscription: "$(azureServiceConnection)"
+        scriptType: "bash"
+        scriptLocation: "inlineScript"
+
+        inlineScript: |
+
+          set -e
+
+          ACR_NAME=$(az acr list \
+            --resource-group "$(resourceGroupName)" \
+            --query "[0].name" \
+            -o tsv)
+
+          echo "Using ACR: $ACR_NAME"
+
+          az acr login --name "$ACR_NAME"
+
+          # --------------------------------------------------
+          # Calculate image tags from source contents
+          # --------------------------------------------------
+
+          # The approval flag is part of the tag. The same source built with
+          # the other setting must not reuse this image.
+          AGENT_TAG=$(
+            {
+              find ./agent -type f -print0 | sort -z | xargs -0 sha256sum
+              printf '%s\n' "update-customer-approval=$(updateCustomerApprovalEnabledValue)"
+            } | sha256sum | cut -d' ' -f1
+          )
+
+          MCP_TAG=$(find ./mcp -type f -print0 \
+            | sort -z \
+            | xargs -0 sha256sum \
+            | sha256sum \
+            | cut -d' ' -f1)
+
+          CUSTOMER_API_TAG=$(find ./customer-api -type f -print0 \
+            | sort -z \
+            | xargs -0 sha256sum \
+            | sha256sum \
+            | cut -d' ' -f1)
+
+          TOOLBOX_DEPLOYER_TAG=$(find ./scripts/foundry -type f -print0 \
+            | sort -z \
+            | xargs -0 sha256sum \
+            | sha256sum \
+            | cut -d' ' -f1)
+
+          FORENSIC_TAG=$(find ./forensic-agent -type f -print0 \
+            | sort -z \
+            | xargs -0 sha256sum \
+            | sha256sum \
+            | cut -d' ' -f1)
+
+          echo "Agent image tag:        $AGENT_TAG"
+          echo "MCP image tag:          $MCP_TAG"
+          echo "Customer API image tag: $CUSTOMER_API_TAG"
+          echo "Toolbox deployer tag:   $TOOLBOX_DEPLOYER_TAG"
+          echo "Forensic image tag:     $FORENSIC_TAG"
+
+          # --------------------------------------------------
+          # Agent image
+          # --------------------------------------------------
+
+          AGENT_IMAGE="$ACR_NAME.azurecr.io/agentic-lab:$AGENT_TAG"
+
+          if az acr repository show \
+              --name "$ACR_NAME" \
+              --image "agentic-lab:$AGENT_TAG" \
+              > /dev/null 2>&1; then
+
+            echo "Agent image already exists."
+            echo "Skipping Agent build."
+
+          else
+
+            echo "Agent image does not exist."
+            echo "Building Agent image:"
+            echo "$AGENT_IMAGE"
+
+            docker build \
+              --build-arg UPDATE_CUSTOMER_APPROVAL_ENABLED="$(updateCustomerApprovalEnabledValue)" \
+              -t "$AGENT_IMAGE" \
+              ./agent
+
+            echo "Pushing Agent image:"
+            echo "$AGENT_IMAGE"
+
+            docker push "$AGENT_IMAGE"
+
+          fi
+
+          # --------------------------------------------------
+          # Private Toolbox deployment job image
+          # --------------------------------------------------
+
+          TOOLBOX_DEPLOYER_IMAGE="$ACR_NAME.azurecr.io/$(toolboxDeployerImageRepository):$TOOLBOX_DEPLOYER_TAG"
+
+          if az acr repository show \
+              --name "$ACR_NAME" \
+              --image "$(toolboxDeployerImageRepository):$TOOLBOX_DEPLOYER_TAG" \
+              > /dev/null 2>&1; then
+            echo "Toolbox deployer image already exists."
+          else
+            docker build \
+              -t "$TOOLBOX_DEPLOYER_IMAGE" \
+              ./scripts/foundry
+            docker push "$TOOLBOX_DEPLOYER_IMAGE"
+          fi
+
+          # --------------------------------------------------
+          # MCP image
+          # --------------------------------------------------
+
+          MCP_IMAGE="$ACR_NAME.azurecr.io/agentic-lab-mcp:$MCP_TAG"
+
+          if az acr repository show \
+              --name "$ACR_NAME" \
+              --image "agentic-lab-mcp:$MCP_TAG" \
+              > /dev/null 2>&1; then
+
+            echo "MCP image already exists."
+            echo "Skipping MCP build."
+
+          else
+
+            echo "MCP image does not exist."
+            echo "Building MCP image:"
+            echo "$MCP_IMAGE"
+
+            docker build \
+              -t "$MCP_IMAGE" \
+              ./mcp
+
+            echo "Pushing MCP image:"
+            echo "$MCP_IMAGE"
+
+            docker push "$MCP_IMAGE"
+
+          fi
+
+          # --------------------------------------------------
+          # Customer API image
+          # --------------------------------------------------
+
+          CUSTOMER_API_IMAGE="$ACR_NAME.azurecr.io/agentic-lab-customer-api:$CUSTOMER_API_TAG"
+
+          if az acr repository show \
+              --name "$ACR_NAME" \
+              --image "agentic-lab-customer-api:$CUSTOMER_API_TAG" \
+              > /dev/null 2>&1; then
+
+            echo "Customer API image already exists."
+            echo "Skipping Customer API build."
+
+          else
+
+            echo "Customer API image does not exist."
+            echo "Building Customer API image:"
+            echo "$CUSTOMER_API_IMAGE"
+
+            docker build \
+              -t "$CUSTOMER_API_IMAGE" \
+              ./customer-api
+
+            echo "Pushing Customer API image:"
+            echo "$CUSTOMER_API_IMAGE"
+
+            docker push "$CUSTOMER_API_IMAGE"
+
+          fi
+
+          # --------------------------------------------------
+          # Forensic analyst image
+          # --------------------------------------------------
+
+          FORENSIC_IMAGE="$ACR_NAME.azurecr.io/agentic-lab-forensic:$FORENSIC_TAG"
+
+          if az acr repository show \
+              --name "$ACR_NAME" \
+              --image "agentic-lab-forensic:$FORENSIC_TAG" \
+              > /dev/null 2>&1; then
+
+            echo "Forensic image already exists."
+            echo "Skipping Forensic build."
+
+          else
+
+            echo "Forensic image does not exist."
+            echo "Building Forensic image:"
+            echo "$FORENSIC_IMAGE"
+
+            docker build \
+              -t "$FORENSIC_IMAGE" \
+              ./forensic-agent
+
+            echo "Pushing Forensic image:"
+            echo "$FORENSIC_IMAGE"
+
+            docker push "$FORENSIC_IMAGE"
+
+          fi
+
+          # --------------------------------------------------
+          # Summary
+          # --------------------------------------------------
+
+          echo ""
+          echo "Image build summary:"
+          echo "Agent image:        $AGENT_IMAGE"
+          echo "update_customer approval: $(updateCustomerApprovalEnabledValue)"
+          echo "MCP image:          $MCP_IMAGE"
+          echo "Customer API image: $CUSTOMER_API_IMAGE"
+          echo "Toolbox deployer:   $TOOLBOX_DEPLOYER_IMAGE"
+          echo "Forensic image:     $FORENSIC_IMAGE"
+          echo "Forensic application telemetry: $(enableForensicApplicationTelemetryValue)"
+
+          # --------------------------------------------------
+          # Save image tags for later pipeline stages
+          # --------------------------------------------------
+
+          mkdir -p "$(Build.ArtifactStagingDirectory)/image-tags"
+
+          echo "$AGENT_TAG" \
+            > "$(Build.ArtifactStagingDirectory)/image-tags/agent-tag.txt"
+
+          echo "$MCP_TAG" \
+            > "$(Build.ArtifactStagingDirectory)/image-tags/mcp-tag.txt"
+
+          echo "$CUSTOMER_API_TAG" \
+            > "$(Build.ArtifactStagingDirectory)/image-tags/customer-api-tag.txt"
+
+          echo "$TOOLBOX_DEPLOYER_TAG" \
+            > "$(Build.ArtifactStagingDirectory)/image-tags/toolbox-deployer-tag.txt"
+
+          echo "$FORENSIC_TAG" \
+            > "$(Build.ArtifactStagingDirectory)/image-tags/forensic-tag.txt"
+
+    - task: PublishPipelineArtifact@1
+      displayName: "Publish Image Tags"
+      inputs:
+        targetPath: "$(Build.ArtifactStagingDirectory)/image-tags"
+        artifact: "image-tags"
+
+
+# ============================================================
+# SQL DATABASE
+# ============================================================
+
+- stage: Database
+  displayName: "Configure Azure SQL Database"
+
+  dependsOn:
+  - Foundation
+  - Build
+
+  condition: succeeded()
+
+  jobs:
+  - job: ConfigureDatabase
+    displayName: "Create schema and seed customer data"
+
+    steps:
+
+    - checkout: self
+
+    - task: DownloadPipelineArtifact@2
+      displayName: "Download Terraform outputs"
+      inputs:
+        buildType: "current"
+        artifactName: "terraform-outputs"
+        targetPath: "$(Pipeline.Workspace)/terraform-outputs"
+
+    - bash: |
+        set -e
+
+        OUTPUTS="$(Pipeline.Workspace)/terraform-outputs/outputs.json"
+
+        echo "Terraform outputs:"
+        cat "$OUTPUTS"
+
+        SQL_SERVER=$(jq -r '.sql_server_fqdn.value' "$OUTPUTS")
+        SQL_DATABASE=$(jq -r '.sql_database_name.value' "$OUTPUTS")
+        MCP_CLIENT_ID=$(jq -r '.mcp_managed_identity_client_id.value' "$OUTPUTS")
+
+        echo "SQL Server: $SQL_SERVER"
+        echo "SQL Database: $SQL_DATABASE"
+        echo "MCP client ID: $MCP_CLIENT_ID"
+
+        echo "##vso[task.setvariable variable=SQL_SERVER]$SQL_SERVER"
+        echo "##vso[task.setvariable variable=SQL_DATABASE]$SQL_DATABASE"
+        echo "##vso[task.setvariable variable=MCP_CLIENT_ID]$MCP_CLIENT_ID"
+      displayName: "Read Terraform outputs"
+
+    - task: AzureCLI@2
+      displayName: "Bootstrap Azure SQL"
+      inputs:
+        azureSubscription: "$(azureServiceConnection)"
+        scriptType: bash
+        scriptLocation: inlineScript
+
+        inlineScript: |
+
+          set -e
+
+          echo "Checking whether sqlcmd already exists..."
+          export PATH="$PATH:/opt/mssql-tools18/bin:/opt/mssql-tools/bin"
+
+          if ! command -v sqlcmd >/dev/null 2>&1; then
+            . /etc/os-release
+            echo "Installing sqlcmd for ${ID} ${VERSION_ID}..."
+
+            INSTALLED_PROD="$(dpkg-query -W -f='${Version}' packages-microsoft-prod 2>/dev/null || true)"
+            if [[ "$INSTALLED_PROD" == *"ubuntu${VERSION_ID}"* ]]; then
+              echo "Microsoft package repository ${INSTALLED_PROD} already matches this agent."
+            else
+              curl -fsSL -O \
+                "https://packages.microsoft.com/config/${ID}/${VERSION_ID}/packages-microsoft-prod.deb"
+              # The hosted agent can already have this package. A version change
+              # asks about /usr/share/keyrings/microsoft-prod.gpg and would wait forever.
+              sudo DEBIAN_FRONTEND=noninteractive dpkg \
+                -o Dpkg::Options::="--force-confnew" \
+                -i packages-microsoft-prod.deb
+            fi
+
+            sudo apt-get update
+            sudo ACCEPT_EULA=Y DEBIAN_FRONTEND=noninteractive apt-get install -y \
+              mssql-tools18 \
+              unixodbc-dev
+          fi
+
+          command -v sqlcmd
+
+          echo ""
+          echo "Detecting Azure DevOps agent public IP..."
+
+          echo "SQL Server: $SQL_SERVER"
+
+          SQL_SERVER_FQDN="$(SQL_SERVER)"
+          echo "SQL Server FQDN: $SQL_SERVER_FQDN"
+
+          SQL_SERVER_NAME="${SQL_SERVER_FQDN%%.*}"
+          echo "SQL Server Name: $SQL_SERVER_NAME"
+
+          AGENT_IP=$(curl -s https://api.ipify.org)
+
+          echo "Azure DevOps agent IP: $AGENT_IP"
+
+          echo ""
+          echo "Adding temporary SQL firewall rule..."
+
+          az sql server firewall-rule create \
+          --resource-group "$(resourceGroupName)" \
+          --server "$SQL_SERVER_NAME" \
+          --name "AzureDevOpsBootstrap" \
+          --start-ip-address "$AGENT_IP" \
+          --end-ip-address "$AGENT_IP"
+
+          echo "Firewall rule created."
+
+          echo "Waiting for SQL firewall rule propagation..."
+          sleep 90
+
+          echo ""
+          echo "Obtaining Microsoft Entra access token..."
+
+          TOKEN_FILE="$(Agent.TempDirectory)/sql-token"
+
+          az account get-access-token \
+            --resource https://database.windows.net \
+            --query accessToken \
+            -o tsv \
+            | tr -d '\n' \
+            | iconv -f ascii -t UTF-16LE \
+            > "$TOKEN_FILE"
+
+          chmod 600 "$TOKEN_FILE"
+
+          echo "SQL access token acquired and written to UTF-16LE token file."
+
+
+          echo ""
+          echo "Testing TCP connectivity to SQL Server..."
+
+          if timeout 10 bash -c "</dev/tcp/$SQL_SERVER_FQDN/1433"; then
+            echo "TCP connection to SQL Server succeeded."
+          else
+            echo "ERROR: TCP connection to SQL Server:1433 failed."
+            exit 1
+          fi
+
+          echo ""
+          echo "Running database schema and seed script..."
+
+          sqlcmd \
+            -S "$(SQL_SERVER)" \
+            -d "$(SQL_DATABASE)" \
+            -G \
+            -P "$(Agent.TempDirectory)/sql-token" \
+            -i scripts/sql/bootstrap.sql
+
+          echo ""
+          echo "Creating MCP database user..."
+
+          sed \
+            "s/__MCP_CLIENT_ID__/$(MCP_CLIENT_ID)/g" \
+            scripts/sql/configure-mcp-user.sql \
+            > "$(Agent.TempDirectory)/configure-mcp-user.sql"
+
+          sqlcmd \
+            -S "$(SQL_SERVER)" \
+            -d "$(SQL_DATABASE)" \
+            -G \
+            -P "$(Agent.TempDirectory)/sql-token" \
+            -i "$(Agent.TempDirectory)/configure-mcp-user.sql"
+
+          echo ""
+          echo "Database bootstrap completed."
+
+          rm -f "$(Agent.TempDirectory)/sql-token"
+
+          echo ""
+
+          echo "Removing temporary SQL firewall rule..."
+
+          az sql server firewall-rule delete \
+            --resource-group "$(resourceGroupName)" \
+            --server "$SQL_SERVER_NAME" \
+            --name "AzureDevOpsBootstrap" \
+
+          echo "Temporary firewall rule removed."
+
+# ============================================================
+# 3. TERRAFORM CONTAINER APP
+# ============================================================
+
+
+- stage: ContainerApp
+  displayName: "Terraform Container App"
+  dependsOn: 
+  - Build
+  - Database
+  condition: succeeded()
+  jobs:
+  - job: TerraformContainerApp
+    displayName: "Deploy Container App"
+    steps:
+    - checkout: self
+
+    - task: DownloadPipelineArtifact@2
+      displayName: "Download Image Tags"
+      inputs:
+        artifact: "image-tags"
+        path: "$(Pipeline.Workspace)/image-tags"
+
+    - bash: |
+        set -e
+
+        AGENT_TAG=$(cat "$(Pipeline.Workspace)/image-tags/agent-tag.txt")
+        MCP_TAG=$(cat "$(Pipeline.Workspace)/image-tags/mcp-tag.txt")
+        CUSTOMER_API_TAG=$(cat "$(Pipeline.Workspace)/image-tags/customer-api-tag.txt")
+        TOOLBOX_DEPLOYER_TAG=$(cat "$(Pipeline.Workspace)/image-tags/toolbox-deployer-tag.txt")
+        FORENSIC_TAG=$(cat "$(Pipeline.Workspace)/image-tags/forensic-tag.txt")
+
+        echo "Agent image tag:        $AGENT_TAG"
+        echo "MCP image tag:          $MCP_TAG"
+        echo "Customer API image tag: $CUSTOMER_API_TAG"
+        echo "Toolbox deployer tag:   $TOOLBOX_DEPLOYER_TAG"
+        echo "Forensic image tag:     $FORENSIC_TAG"
+
+        echo "##vso[task.setvariable variable=AGENT_IMAGE_TAG]$AGENT_TAG"
+        echo "##vso[task.setvariable variable=MCP_IMAGE_TAG]$MCP_TAG"
+        echo "##vso[task.setvariable variable=CUSTOMER_API_IMAGE_TAG]$CUSTOMER_API_TAG"
+        echo "##vso[task.setvariable variable=TOOLBOX_DEPLOYER_IMAGE_TAG]$TOOLBOX_DEPLOYER_TAG"
+        echo "##vso[task.setvariable variable=FORENSIC_IMAGE_TAG]$FORENSIC_TAG"
+
+      displayName: "Load Image Tags"
+
+    - task: TerraformInstaller@1
+      displayName: "Install Terraform"
+      inputs:
+        terraformVersion: "latest"
+
+    - task: TerraformTaskV4@4
+      displayName: "Terraform Init"
+      inputs:
+        provider: "azurerm"
+        command: "init"
+        workingDirectory: "$(terraformWorkingDirectory)"
+        backendServiceArm: "$(azureServiceConnection)"
+        backendAzureRmResourceGroupName: "$(backendAzureRmResourceGroupName)"
+        backendAzureRmStorageAccountName: "$(backendAzureRmStorageAccountName)"
+        backendAzureRmContainerName: "$(backendAzureRmContainerName)"
+        backendAzureRmKey: "$(backendAzureRmKey)"
+
+    - task: TerraformTaskV4@4
+      displayName: "Terraform Plan Container App"
+      inputs:
+        provider: "azurerm"
+        command: "plan"
+        workingDirectory: "$(terraformWorkingDirectory)"
+        environmentServiceNameAzureRM: "$(azureServiceConnection)"
+        commandOptions: >
+          -target="azurerm_container_app.agent"
+          -target="azurerm_container_app.forensic"
+          -target="azurerm_container_app.mcp"
+          -target="azurerm_container_app.customer_api"
+          -target="azurerm_container_app_job.toolbox_deployer"
+          -var="subscription_id=$(AZURE_SUBSCRIPTION_ID)"
+          -var="project_name=$(PROJECT_NAME)"
+          -var="environment=$(ENVIRONMENT_NAME)"
+          -var="sql_server_name=$(SQL_SERVER_NAME)"
+          -var="sql_database_name=$(SQL_DATABASE_NAME)"
+          -var="sql_azuread_admin_login=$(SQL_AZUREAD_ADMIN_LOGIN)"
+          -var="prompt_shield_indirect_tool_output_enabled=$(promptShieldIndirectToolOutputEnabledValue)"
+          -var="toolbox_content_shield_pii_enabled=$(toolboxContentShieldPiiEnabledValue)"
+          -var="customer_agent_jailbreak_block_enabled=$(customerAgentJailbreakBlockEnabledValue)"
+          -var="language_pii_detection_enabled=$(languagePiiDetectionEnabledValue)"
+          -var="lab_log_full_content=$(labLogFullContentValue)"
+          -var="enable_forensic_application_telemetry=$(enableForensicApplicationTelemetryValue)"
+          -var="forensic_blueprint_client_id=$(FORENSIC_BLUEPRINT_CLIENT_ID)"
+          -var="forensic_agent_identity_client_id=$(FORENSIC_AGENT_IDENTITY_CLIENT_ID)"
+          -var="forensic_agent_identity_object_id=$(FORENSIC_AGENT_IDENTITY_OBJECT_ID)"
+          -var="deploy_container_app=true"
+          -var="deploy_azure_firewall=$(deployAzureFirewallValue)"
+          -var="deploy_browser_vm=false"
+          -var="container_image=$(acrLoginServer)/agentic-lab:$(AGENT_IMAGE_TAG)"
+          -var="mcp_container_image=$(acrLoginServer)/agentic-lab-mcp:$(MCP_IMAGE_TAG)"
+          -var="customer_api_container_image=$(acrLoginServer)/agentic-lab-customer-api:$(CUSTOMER_API_IMAGE_TAG)"
+          -var="toolbox_deployer_container_image=$(acrLoginServer)/$(toolboxDeployerImageRepository):$(TOOLBOX_DEPLOYER_IMAGE_TAG)"
+          -var="forensic_container_image=$(acrLoginServer)/agentic-lab-forensic:$(FORENSIC_IMAGE_TAG)"
+
+    - task: TerraformTaskV4@4
+      displayName: "Terraform Apply Container App"
+      inputs:
+        provider: "azurerm"
+        command: "apply"
+        workingDirectory: "$(terraformWorkingDirectory)"
+        environmentServiceNameAzureRM: "$(azureServiceConnection)"
+        commandOptions: >
+          -auto-approve
+          -target="azurerm_container_app.agent"
+          -target="azurerm_container_app.forensic"
+          -target="azurerm_container_app.mcp"
+          -target="azurerm_container_app.customer_api"
+          -target="azurerm_container_app_job.toolbox_deployer"
+          -var="subscription_id=$(AZURE_SUBSCRIPTION_ID)"
+          -var="project_name=$(PROJECT_NAME)"
+          -var="environment=$(ENVIRONMENT_NAME)"
+          -var="sql_server_name=$(SQL_SERVER_NAME)"
+          -var="sql_database_name=$(SQL_DATABASE_NAME)"
+          -var="sql_azuread_admin_login=$(SQL_AZUREAD_ADMIN_LOGIN)"
+          -var="prompt_shield_indirect_tool_output_enabled=$(promptShieldIndirectToolOutputEnabledValue)"
+          -var="toolbox_content_shield_pii_enabled=$(toolboxContentShieldPiiEnabledValue)"
+          -var="customer_agent_jailbreak_block_enabled=$(customerAgentJailbreakBlockEnabledValue)"
+          -var="language_pii_detection_enabled=$(languagePiiDetectionEnabledValue)"
+          -var="lab_log_full_content=$(labLogFullContentValue)"
+          -var="enable_forensic_application_telemetry=$(enableForensicApplicationTelemetryValue)"
+          -var="forensic_blueprint_client_id=$(FORENSIC_BLUEPRINT_CLIENT_ID)"
+          -var="forensic_agent_identity_client_id=$(FORENSIC_AGENT_IDENTITY_CLIENT_ID)"
+          -var="forensic_agent_identity_object_id=$(FORENSIC_AGENT_IDENTITY_OBJECT_ID)"
+          -var="deploy_container_app=true"
+          -var="deploy_azure_firewall=$(deployAzureFirewallValue)"
+          -var="deploy_browser_vm=false"
+          -var="container_image=$(acrLoginServer)/agentic-lab:$(AGENT_IMAGE_TAG)"
+          -var="mcp_container_image=$(acrLoginServer)/agentic-lab-mcp:$(MCP_IMAGE_TAG)"
+          -var="customer_api_container_image=$(acrLoginServer)/agentic-lab-customer-api:$(CUSTOMER_API_IMAGE_TAG)"
+          -var="toolbox_deployer_container_image=$(acrLoginServer)/$(toolboxDeployerImageRepository):$(TOOLBOX_DEPLOYER_IMAGE_TAG)"
+          -var="forensic_container_image=$(acrLoginServer)/agentic-lab-forensic:$(FORENSIC_IMAGE_TAG)"
+
+    - task: AzureCLI@2
+      displayName: "Display Container App URL"
+      inputs:
+        azureSubscription: "$(azureServiceConnection)"
+        scriptType: "bash"
+        scriptLocation: "inlineScript"
+        inlineScript: |
+          echo ""
+          echo "Deployment complete."
+          echo ""
+
+          az containerapp show \
+            --name "$(containerAppName)" \
+            --resource-group "$(resourceGroupName)" \
+            --query "properties.configuration.ingress.fqdn" \
+            -o tsv
+
+
+# ============================================================
+# AZURE AI SEARCH
+# ============================================================
+
+- stage: Search
+  displayName: "Bootstrap Azure AI Search"
+
+  dependsOn:
+  - Foundation
+  - ContainerApp
+
+  condition: succeeded()
+
+  jobs:
+  - job: BootstrapSearch
+    displayName: "Create search indexes and load documents"
+
+    steps:
+
+    - checkout: self
+
+    - task: DownloadPipelineArtifact@2
+      displayName: "Download Terraform outputs"
+      inputs:
+        buildType: "current"
+        artifactName: "terraform-outputs"
+        targetPath: "$(Pipeline.Workspace)/terraform-outputs"
+
+    - task: AzureCLI@2
+      displayName: "Bootstrap Azure AI Search"
+      inputs:
+        azureSubscription: "$(azureServiceConnection)"
+        scriptType: bash
+        scriptLocation: inlineScript
+        inlineScript: |
+          set -euo pipefail
+
+          OUTPUTS="$(Pipeline.Workspace)/terraform-outputs/outputs.json"
+
+          echo "Terraform outputs:"
+          cat "$OUTPUTS"
+
+          read_output() {
+            local key="$1"
+            local default_value="${2:-}"
+            local value
+
+            value="$(jq -r --arg key "$key" '.[$key].value | select(. != null) | tostring' "$OUTPUTS")"
+
+            if [[ -z "${value}" || "${value}" == "null" ]]; then
+              value="${default_value}"
+            fi
+
+            printf '%s' "${value}"
+          }
+
+          export AZURE_SEARCH_ENDPOINT
+          export AZURE_SEARCH_INDEX_A
+          export AZURE_SEARCH_INDEX_B
+          export AZURE_SEARCH_INDEX_C
+
+          AZURE_SEARCH_ENDPOINT="$(read_output search_endpoint)"
+          AZURE_SEARCH_INDEX_A="$(read_output search_index_a agent-a-documents)"
+          AZURE_SEARCH_INDEX_B="$(read_output search_index_b agent-b-documents)"
+          AZURE_SEARCH_INDEX_C="$(read_output search_index_c agent-c-access-recovery)"
+
+          echo "Search endpoint: $AZURE_SEARCH_ENDPOINT"
+          echo "Index A: $AZURE_SEARCH_INDEX_A"
+          echo "Index B: $AZURE_SEARCH_INDEX_B"
+          echo "Index C: $AZURE_SEARCH_INDEX_C"
+
+          if [[ -z "$AZURE_SEARCH_ENDPOINT" || "$AZURE_SEARCH_ENDPOINT" == "null" ]]; then
+            echo "ERROR: search_endpoint Terraform output is missing."
+            exit 1
+          fi
+
+          chmod +x "$(Build.SourcesDirectory)/scripts/search/bootstrap.sh"
+
+          "$(Build.SourcesDirectory)/scripts/search/bootstrap.sh"
+
+
+# ============================================================
+# FOUNDRY TOOLBOX (RUNS INSIDE THE PRIVATE ACA ENVIRONMENT)
+# ============================================================
+
+- stage: Toolbox
+  displayName: "Deploy and Validate Foundry Toolbox"
+  dependsOn:
+  - ContainerApp
+  - Search
+  condition: succeeded()
+
+  jobs:
+  - job: DeployToolbox
+    displayName: "Run private Toolbox deployment job"
+    steps:
+    - checkout: self
+
+    - task: AzureCLI@2
+      displayName: "Start and validate Toolbox deployment"
+      inputs:
+        azureSubscription: "$(azureServiceConnection)"
+        scriptType: bash
+        scriptLocation: inlineScript
+        inlineScript: |
+          set -euo pipefail
+
+          RESOURCE_GROUP="$(resourceGroupName)"
+          JOB_NAME=$(az containerapp job list \
+            --resource-group "$RESOURCE_GROUP" \
+            --query "[?tags.component=='foundry-toolbox-deployer'].name | [0]" \
+            --output tsv)
+
+          if [[ -z "$JOB_NAME" ]]; then
+            echo "ERROR: Terraform-managed Toolbox deployment job was not found."
+            exit 1
+          fi
+
+          EXECUTION_NAME=$(az containerapp job start \
+            --name "$JOB_NAME" \
+            --resource-group "$RESOURCE_GROUP" \
+            --query name \
+            --output tsv)
+
+          echo "Started Toolbox deployment execution: $EXECUTION_NAME"
+
+          for attempt in $(seq 1 60); do
+            STATUS=$(az containerapp job execution show \
+              --name "$JOB_NAME" \
+              --job-execution-name "$EXECUTION_NAME" \
+              --resource-group "$RESOURCE_GROUP" \
+              --query properties.status \
+              --output tsv)
+
+            case "$STATUS" in
+              Succeeded)
+                echo "Toolbox deployment and private runtime validation succeeded."
+                exit 0
+                ;;
+              Failed)
+                echo "ERROR: Toolbox deployment job failed."
+                az containerapp job logs show \
+                  --name "$JOB_NAME" \
+                  --resource-group "$RESOURCE_GROUP" \
+                  --execution "$EXECUTION_NAME" \
+                  --container toolbox-deployer \
+                  --format text \
+                  --tail 100 || true
+                exit 1
+                ;;
+            esac
+
+            sleep 10
+          done
+
+          echo "ERROR: Toolbox deployment job did not finish within 10 minutes."
+          exit 1
+
+
+# ============================================================
+# 4. DISPOSABLE BROWSER VM
+# ============================================================
+- stage: BrowserVM
+  displayName: "Deploy Browser VM"
+  dependsOn:
+  - ContainerApp
+  - Toolbox
+  condition: and(in(dependencies.ContainerApp.result, 'Succeeded', 'SucceededWithIssues'), in(dependencies.Toolbox.result, 'Succeeded', 'Skipped'))
+
+  jobs:
+  - job: DeployBrowserVM
+    displayName: "Deploy Windows Browser VM and Bastion"
+
+    steps:
+    - checkout: self
+
+    - task: DownloadPipelineArtifact@2
+      displayName: "Download Image Tags"
+      inputs:
+        artifact: "image-tags"
+        path: "$(Pipeline.Workspace)/image-tags"
+
+    - bash: |
+        set -euo pipefail
+        echo "##vso[task.setvariable variable=AGENT_IMAGE_TAG]$(cat "$(Pipeline.Workspace)/image-tags/agent-tag.txt")"
+        echo "##vso[task.setvariable variable=MCP_IMAGE_TAG]$(cat "$(Pipeline.Workspace)/image-tags/mcp-tag.txt")"
+        echo "##vso[task.setvariable variable=CUSTOMER_API_IMAGE_TAG]$(cat "$(Pipeline.Workspace)/image-tags/customer-api-tag.txt")"
+        echo "##vso[task.setvariable variable=TOOLBOX_DEPLOYER_IMAGE_TAG]$(cat "$(Pipeline.Workspace)/image-tags/toolbox-deployer-tag.txt")"
+        echo "##vso[task.setvariable variable=FORENSIC_IMAGE_TAG]$(cat "$(Pipeline.Workspace)/image-tags/forensic-tag.txt")"
+      displayName: "Load Image Tags"
+
+    - task: TerraformInstaller@1
+      displayName: "Install Terraform"
+      inputs:
+        terraformVersion: "latest"
+
+    - task: TerraformTaskV4@4
+      displayName: "Terraform Init"
+      inputs:
+        provider: "azurerm"
+        command: "init"
+        workingDirectory: "$(terraformWorkingDirectory)"
+        backendServiceArm: "$(azureServiceConnection)"
+        backendAzureRmResourceGroupName: "$(backendAzureRmResourceGroupName)"
+        backendAzureRmStorageAccountName: "$(backendAzureRmStorageAccountName)"
+        backendAzureRmContainerName: "$(backendAzureRmContainerName)"
+        backendAzureRmKey: "$(backendAzureRmKey)"
+
+    - task: AzureCLI@2
+      displayName: "Upload Browser VM configuration script"
+      inputs:
+        azureSubscription: "$(azureServiceConnection)"
+        scriptType: "bash"
+        scriptLocation: "inlineScript"
+        inlineScript: |
+          set -e
+
+          STORAGE_ACCOUNT="$(BROWSER_VM_STORAGE_ACCOUNT)"
+          CONTAINER="browser-vm-script"
+          BLOB="configure-browser-vm.ps1"
+
+          echo "Uploading browser VM configuration script..."
+
+          az storage blob upload \
+            --account-name "$STORAGE_ACCOUNT" \
+            --container-name "$CONTAINER" \
+            --name "$BLOB" \
+            --file "$(Build.SourcesDirectory)/scripts/configure-browser-vm.ps1" \
+            --auth-mode login \
+            --overwrite true
+
+          echo "Generating short-lived SAS URL..."
+
+          EXPIRY=$(date -u -d "2 hours" '+%Y-%m-%dT%H:%MZ')
+
+          SAS=$(az storage blob generate-sas \
+            --account-name "$STORAGE_ACCOUNT" \
+            --container-name "$CONTAINER" \
+            --name "$BLOB" \
+            --permissions r \
+            --expiry "$EXPIRY" \
+            --auth-mode login \
+            --as-user \
+            --output tsv)
+
+          URL="https://${STORAGE_ACCOUNT}.blob.core.windows.net/${CONTAINER}/${BLOB}?${SAS}"
+
+          echo "##vso[task.setvariable variable=BROWSER_VM_SCRIPT_URL;issecret=true]$URL"
+
+    - task: TerraformTaskV4@4
+      displayName: "Terraform Plan Browser VM"
+      inputs:
+        provider: "azurerm"
+        command: "plan"
+        workingDirectory: "$(terraformWorkingDirectory)"
+        environmentServiceNameAzureRM: "$(azureServiceConnection)"
+        commandOptions: >
+          -target="azurerm_bastion_host.lab"
+          -target="azurerm_network_interface.browser_vm"
+          -target="azurerm_windows_virtual_machine.browser"
+          -target="azurerm_virtual_machine_extension.browser_config"
+          -var="subscription_id=$(AZURE_SUBSCRIPTION_ID)"
+          -var="project_name=$(PROJECT_NAME)"
+          -var="environment=$(ENVIRONMENT_NAME)"
+          -var="sql_server_name=$(SQL_SERVER_NAME)"
+          -var="sql_database_name=$(SQL_DATABASE_NAME)"
+          -var="sql_azuread_admin_login=$(SQL_AZUREAD_ADMIN_LOGIN)"
+          -var="prompt_shield_indirect_tool_output_enabled=$(promptShieldIndirectToolOutputEnabledValue)"
+          -var="toolbox_content_shield_pii_enabled=$(toolboxContentShieldPiiEnabledValue)"
+          -var="customer_agent_jailbreak_block_enabled=$(customerAgentJailbreakBlockEnabledValue)"
+          -var="language_pii_detection_enabled=$(languagePiiDetectionEnabledValue)"
+          -var="lab_log_full_content=$(labLogFullContentValue)"
+          -var="enable_forensic_application_telemetry=$(enableForensicApplicationTelemetryValue)"
+          -var="forensic_blueprint_client_id=$(FORENSIC_BLUEPRINT_CLIENT_ID)"
+          -var="forensic_agent_identity_client_id=$(FORENSIC_AGENT_IDENTITY_CLIENT_ID)"
+          -var="forensic_agent_identity_object_id=$(FORENSIC_AGENT_IDENTITY_OBJECT_ID)"
+          -var="deploy_container_app=true"
+          -var="deploy_azure_firewall=$(deployAzureFirewallValue)"
+          -var="container_image=$(acrLoginServer)/agentic-lab:$(Build.BuildId)"
+          -var="mcp_container_image=$(acrLoginServer)/agentic-lab-mcp:$(Build.BuildId)"
+          -var="deploy_browser_vm=true"
+          -var="vm_admin_password=$(VM_ADMIN_PASSWORD)"
+          -var="browser_vm_script_url=$(BROWSER_VM_SCRIPT_URL)"
+
+    - task: TerraformTaskV4@4
+      displayName: "Terraform Apply Browser VM"
+      inputs:
+        provider: "azurerm"
+        command: "apply"
+        workingDirectory: "$(terraformWorkingDirectory)"
+        environmentServiceNameAzureRM: "$(azureServiceConnection)"
+        commandOptions: >
+          -auto-approve
+          -target="azurerm_bastion_host.lab"
+          -target="azurerm_network_interface.browser_vm"
+          -target="azurerm_windows_virtual_machine.browser"
+          -target="azurerm_virtual_machine_extension.browser_config"
+          -var="subscription_id=$(AZURE_SUBSCRIPTION_ID)"
+          -var="project_name=$(PROJECT_NAME)"
+          -var="environment=$(ENVIRONMENT_NAME)"
+          -var="sql_server_name=$(SQL_SERVER_NAME)"
+          -var="sql_database_name=$(SQL_DATABASE_NAME)"
+          -var="sql_azuread_admin_login=$(SQL_AZUREAD_ADMIN_LOGIN)"
+          -var="prompt_shield_indirect_tool_output_enabled=$(promptShieldIndirectToolOutputEnabledValue)"
+          -var="toolbox_content_shield_pii_enabled=$(toolboxContentShieldPiiEnabledValue)"
+          -var="customer_agent_jailbreak_block_enabled=$(customerAgentJailbreakBlockEnabledValue)"
+          -var="language_pii_detection_enabled=$(languagePiiDetectionEnabledValue)"
+          -var="lab_log_full_content=$(labLogFullContentValue)"
+          -var="enable_forensic_application_telemetry=$(enableForensicApplicationTelemetryValue)"
+          -var="forensic_blueprint_client_id=$(FORENSIC_BLUEPRINT_CLIENT_ID)"
+          -var="forensic_agent_identity_client_id=$(FORENSIC_AGENT_IDENTITY_CLIENT_ID)"
+          -var="forensic_agent_identity_object_id=$(FORENSIC_AGENT_IDENTITY_OBJECT_ID)"
+          -var="deploy_container_app=true"
+          -var="deploy_azure_firewall=$(deployAzureFirewallValue)"
+          -var="container_image=$(acrLoginServer)/agentic-lab:$(AGENT_IMAGE_TAG)"
+          -var="mcp_container_image=$(acrLoginServer)/agentic-lab-mcp:$(MCP_IMAGE_TAG)"
+          -var="customer_api_container_image=$(acrLoginServer)/agentic-lab-customer-api:$(CUSTOMER_API_IMAGE_TAG)"
+          -var="forensic_container_image=$(acrLoginServer)/agentic-lab-forensic:$(FORENSIC_IMAGE_TAG)"
+          -var="deploy_browser_vm=true"
+          -var="vm_admin_password=$(VM_ADMIN_PASSWORD)"
+          -var="browser_vm_script_url=$(BROWSER_VM_SCRIPT_URL)"
+
+    - task: TerraformTaskV4@4
+      displayName: "Terraform Plan Complete State"
+      inputs:
+        provider: "azurerm"
+        command: "plan"
+        workingDirectory: "$(terraformWorkingDirectory)"
+        environmentServiceNameAzureRM: "$(azureServiceConnection)"
+        commandOptions: >
+          -input=false
+          -detailed-exitcode
+          -var="subscription_id=$(AZURE_SUBSCRIPTION_ID)"
+          -var="project_name=$(PROJECT_NAME)"
+          -var="environment=$(ENVIRONMENT_NAME)"
+          -var="sql_server_name=$(SQL_SERVER_NAME)"
+          -var="sql_database_name=$(SQL_DATABASE_NAME)"
+          -var="sql_azuread_admin_login=$(SQL_AZUREAD_ADMIN_LOGIN)"
+          -var="prompt_shield_indirect_tool_output_enabled=$(promptShieldIndirectToolOutputEnabledValue)"
+          -var="toolbox_content_shield_pii_enabled=$(toolboxContentShieldPiiEnabledValue)"
+          -var="customer_agent_jailbreak_block_enabled=$(customerAgentJailbreakBlockEnabledValue)"
+          -var="language_pii_detection_enabled=$(languagePiiDetectionEnabledValue)"
+          -var="lab_log_full_content=$(labLogFullContentValue)"
+          -var="enable_forensic_application_telemetry=$(enableForensicApplicationTelemetryValue)"
+          -var="forensic_blueprint_client_id=$(FORENSIC_BLUEPRINT_CLIENT_ID)"
+          -var="forensic_agent_identity_client_id=$(FORENSIC_AGENT_IDENTITY_CLIENT_ID)"
+          -var="forensic_agent_identity_object_id=$(FORENSIC_AGENT_IDENTITY_OBJECT_ID)"
+          -var="deploy_container_app=true"
+          -var="deploy_azure_firewall=$(deployAzureFirewallValue)"
+          -var="container_image=$(acrLoginServer)/agentic-lab:$(AGENT_IMAGE_TAG)"
+          -var="mcp_container_image=$(acrLoginServer)/agentic-lab-mcp:$(MCP_IMAGE_TAG)"
+          -var="customer_api_container_image=$(acrLoginServer)/agentic-lab-customer-api:$(CUSTOMER_API_IMAGE_TAG)"
+          -var="toolbox_deployer_container_image=$(acrLoginServer)/$(toolboxDeployerImageRepository):$(TOOLBOX_DEPLOYER_IMAGE_TAG)"
+          -var="forensic_container_image=$(acrLoginServer)/agentic-lab-forensic:$(FORENSIC_IMAGE_TAG)"
+          -var="deploy_browser_vm=true"
+          -var="vm_admin_password=$(VM_ADMIN_PASSWORD)"
+          -var="browser_vm_script_url=$(BROWSER_VM_SCRIPT_URL)"

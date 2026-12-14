@@ -1,0 +1,25 @@
+{
+  "fields": [
+    {
+      "name": "id",
+      "type": "Edm.String",
+      "key": true
+    },
+    {
+      "name": "title",
+      "type": "Edm.String",
+      "searchable": true
+    },
+    {
+      "name": "content",
+      "type": "Edm.String",
+      "searchable": true
+    },
+    {
+      "name": "source",
+      "type": "Edm.String",
+      "retrievable": true,
+      "filterable": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "customer_role": "Mcp.Tools.Invoke",
+  "baseline_role": "Logs.Search.Baseline",
+  "level2_role": "Logs.Search.Level2",
+  "log_tool": "search_logs",
+  "customer_tools": [
+    "get_customer",
+    "update_customer",
+    "search_agent_a_documents",
+    "search_agent_b_documents",
+    "get_storage_file",
+    "get_azure_resource",
+    "get_customer_support_cases",
+    "create_customer_support_case",
+    "update_customer_support_case"
+  ],
+  "baseline_tables": [
+    "AADManagedIdentitySignInLogs",
+    "AADServicePrincipalSignInLogs",
+    "AzureDiagnostics",
+    "AADNonInteractiveUserSignInLogs",
+    "SigninLogs",
+    "AZFWApplicationRule",
+    "AZFWNetworkRule",
+    "AZFWThreatIntel"
+  ],
+  "level2_additional_tables": [
+    "ContainerAppConsoleLogs_CL",
+    "ContainerAppSystemLogs_CL",
+    "AppTraces",
+    "AppRequests",
+    "AppExceptions",
+    "AppDependencies"
+  ]
+}

@@ -1,0 +1,115 @@
+<mxfile host="app.diagrams.net" agent="Cursor">
+  <diagram id="prompt-shield-and-pii" name="Prompt Shield and Language PII">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="980" pageHeight="860" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Prompt Shield and Azure AI Language PII" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="24" y="12" width="640" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Direct prompt injection is off on both model deployments. Grey stays off. Blue follows a queue parameter. Amber is always on." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="24" y="42" width="920" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_off" value="Off. Terraform default. No pipeline parameter." style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#F4F6F8;strokeColor=#94A3B8;fontColor=#0F172A;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="24" y="70" width="300" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_param" value="Pipeline parameter. Default off." style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#0F172A;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="336" y="70" width="300" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_on" value="Always on. Not a pipeline parameter." style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFF6E8;strokeColor=#C2410C;fontColor=#0F172A;fontSize=12;align=center;" vertex="1" parent="1">
+          <mxGeometry x="648" y="70" width="308" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="model" value="" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F7F3FB;strokeColor=#5B3A8C;strokeWidth=1.5;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="24" y="118" width="456" height="360" as="geometry"/>
+        </mxCell>
+        <mxCell id="model_h" value="Model policy  agenticlab-dev-baseline" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#5B3A8C;" vertex="1" parent="model">
+          <mxGeometry x="14" y="10" width="428" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="model_sub" value="Used by both model deployments. No PostToolCall filter." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;" vertex="1" parent="model">
+          <mxGeometry x="14" y="34" width="428" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_direct" value="Jailbreak / Prompt&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;Direct user-prompt attacks. Off.&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F4F6F8;strokeColor=#94A3B8;fontColor=#0F172A;fontSize=13;align=left;spacingLeft=10;verticalAlign=middle;" vertex="1" parent="model">
+          <mxGeometry x="14" y="62" width="428" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_indirect" value="Indirect Attack / Prompt&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;Indirect attacks in the prompt. Off.&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F4F6F8;strokeColor=#94A3B8;fontColor=#0F172A;fontSize=13;align=left;spacingLeft=10;verticalAlign=middle;" vertex="1" parent="model">
+          <mxGeometry x="14" y="132" width="428" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="gpt" value="gpt-4.1&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;Customer model deployment&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B3A8C;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="model">
+          <mxGeometry x="14" y="214" width="206" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="mini" value="gpt-5.4-mini&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;Forensic model deployment&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B3A8C;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="model">
+          <mxGeometry x="236" y="214" width="206" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="model_note" value="prompt_shield_user_attack_enabled and prompt_shield_indirect_attack_enabled stay false. The pipeline does not set them." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;" vertex="1" parent="model">
+          <mxGeometry x="14" y="292" width="428" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="toolbox" value="" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFF9F2;strokeColor=#9A5B12;strokeWidth=1.5;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="496" y="118" width="460" height="470" as="geometry"/>
+        </mxCell>
+        <mxCell id="tool_h" value="Toolbox policy  agenticlab-dev-toolbox-baseline" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#9A5B12;" vertex="1" parent="toolbox">
+          <mxGeometry x="14" y="10" width="432" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="tool_sub" value="Toolbox stage stores this policy on the Toolbox version." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;" vertex="1" parent="toolbox">
+          <mxGeometry x="14" y="34" width="432" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_direct" value="Jailbreak / Prompt&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;Off&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F4F6F8;strokeColor=#94A3B8;fontColor=#0F172A;fontSize=13;align=left;spacingLeft=8;verticalAlign=middle;" vertex="1" parent="toolbox">
+          <mxGeometry x="14" y="60" width="210" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_indirect" value="Indirect Attack / Prompt&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;Off&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F4F6F8;strokeColor=#94A3B8;fontColor=#0F172A;fontSize=13;align=left;spacingLeft=8;verticalAlign=middle;" vertex="1" parent="toolbox">
+          <mxGeometry x="236" y="60" width="210" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_post" value="Indirect Attack / PostToolCall&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;promptShieldIndirectToolOutputEnabled, default off&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#0F172A;fontSize=13;align=left;spacingLeft=10;verticalAlign=middle;" vertex="1" parent="toolbox">
+          <mxGeometry x="14" y="132" width="432" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="native" value="search_agent_c_documents&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;Native Search. PostToolCall applies.&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9A5B12;fontColor=#0F172A;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="toolbox">
+          <mxGeometry x="14" y="214" width="210" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="remote" value="Remote MCP tools&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;PostToolCall does not apply.&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;fontColor=#0F172A;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="toolbox">
+          <mxGeometry x="236" y="214" width="210" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="shield" value="Content Shield personal data&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;Always blocking: name, phone, email, address, IP, age. Completion, PreToolCall, PostToolCall.&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF6E8;strokeColor=#C2410C;fontColor=#0F172A;fontSize=13;align=left;spacingLeft=10;verticalAlign=middle;" vertex="1" parent="toolbox">
+          <mxGeometry x="14" y="304" width="432" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="tool_note" value="Same two Terraform defaults as the model policy. Only PostToolCall is a pipeline parameter." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;" vertex="1" parent="toolbox">
+          <mxGeometry x="14" y="384" width="432" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_post_native" value="applies" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9A5B12;fontColor=#9A5B12;fontSize=11;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="t_post" target="native" parent="toolbox">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_post_remote" value="does not apply" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;strokeColor=#94A3B8;fontColor=#64748B;fontSize=11;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="t_post" target="remote" parent="toolbox">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lang" value="" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F3FBFA;strokeColor=#0F6E6A;strokeWidth=1.5;container=1;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="24" y="604" width="932" height="228" as="geometry"/>
+        </mxCell>
+        <mxCell id="lang_h" value="Azure AI Language PII on case writes" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#0F6E6A;" vertex="1" parent="lang">
+          <mxGeometry x="14" y="10" width="500" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_pii" value="languagePiiDetectionEnabled&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;Pipeline parameter, default off&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="lang">
+          <mxGeometry x="14" y="46" width="250" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp_env" value="MCP container env&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;LANGUAGE_PII_DETECTION_ENABLED&lt;br&gt;ContainerApp stage&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F6E6A;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="lang">
+          <mxGeometry x="340" y="46" width="250" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="lang_acct" value="agenticlab-dev-lang-pii&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;Text Analytics F0. Always deployed.&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF6E8;strokeColor=#C2410C;fontColor=#0F172A;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="lang">
+          <mxGeometry x="666" y="46" width="250" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="case_tools" value="create_customer_support_case&lt;br&gt;update_customer_support_case" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F6E6A;fontColor=#0F172A;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="lang">
+          <mxGeometry x="340" y="146" width="250" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="cats" value="PhoneNumber, DateOfBirth, Date&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;language_pii_categories. Not a pipeline parameter.&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F4F6F8;strokeColor=#94A3B8;fontColor=#0F172A;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="lang">
+          <mxGeometry x="666" y="142" width="250" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_pii_env" value="sets" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#2563EB;fontColor=#1D4ED8;fontSize=11;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="p_pii" target="mcp_env" parent="lang">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_env_lang" value="inspects when on" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0F6E6A;fontColor=#0F6E6A;fontSize=11;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="mcp_env" target="lang_acct" parent="lang">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_env_cases" value="before write" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0F6E6A;fontColor=#0F6E6A;fontSize=11;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" source="mcp_env" target="case_tools" parent="lang">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
